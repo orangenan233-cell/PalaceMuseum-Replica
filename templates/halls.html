@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>Period Halls_The Palace Museum</title>
+</head>
+<body data-nav="{{nav}}">
+<!--#include header-->
+<main class="x-container">
+  <section><div class="page-banner"><img src="/Uploads/Picture/2025/07/23/s68807ae7d2aad.jpg" alt="Period Halls"></div></section>
+  <section class="bread-mod"><div class="l-wrap"><a href="/" data-i18n="nav.home">Home</a><span class="sep">&gt;</span><a href="/exhibition/whats_on.html" data-i18n="nav.whatson">What's On</a><span class="sep">&gt;</span><span data-i18n="w.halls">Period Halls</span></div></section>
+  <section class="wo-sec" style="padding-bottom:90px">
+    <div class="l-wrap">
+      <div class="sec-tit"><div class="tit36 fft" data-i18n="w.halls">Period Halls</div></div>
+      <div class="card3" id="hallList"><div class="loading" data-i18n="common.loading">Loading</div></div>
+    </div>
+  </section>
+</main>
+<!--#include footer-->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var P = window.PM;
+  P.api('/api/site').then(function (s) {
+    P.$('#hallList').innerHTML = s.halls.map(function (h) {
+      return '<a class="trans-scale" href="/hallsinfo/' + h.id + '.html"><div class="img ratio"><img data-src="' + P.esc(h.image) + '" alt=""></div><div class="t">' + P.esc(h.title) + '</div></a>';
+    }).join('');
+    P.lazy(P.$('#hallList'));
+  });
+});
+</script>
+</body>
+</html>

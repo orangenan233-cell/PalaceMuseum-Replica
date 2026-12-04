@@ -1,0 +1,67 @@
+# Operating-system metadata
+.DS_Store
+**/.DS_Store
+__MACOSX/
+Thumbs.db
+Desktop.ini
+
+# Java build output (dependency JARs under lib/ or libs/ remain trackable)
+/build/
+/out/
+*.class
+/dpm-replica.jar
+
+# IDE and editor-local state
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+
+# Python caches, tooling state, and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Logs, temporary files, and crash reports
+*.log
+*.tmp
+*.temp
+*.bak
+*.pid
+*.stackdump
+
+# Runtime user-generated data; keep an optional placeholder
+/data/runtime/*
+!/data/runtime/.gitkeep
+
+# Runtime databases (seed JSON and source data are intentionally retained)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+secrets.json

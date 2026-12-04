@@ -1,0 +1,17 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="IEMS5731 course project: a high-fidelity replica of The Palace Museum website, built for teaching purposes only.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v={{v}}">
+<script>
+  /* apply saved language / accessibility settings before first paint */
+  (function () {
+    try {
+      var l = localStorage.getItem('pm_lang'); if (l === 'zh') document.documentElement.lang = 'zh-CN';
+      var a = JSON.parse(localStorage.getItem('pm_a11y') || '{}');
+      if (a.size) document.documentElement.style.fontSize = a.size + '%';
+      ['contrast', 'gray', 'cursor', 'links'].forEach(function (k) { if (a[k]) document.documentElement.classList.add('a11y-' + k); });
+    } catch (e) {}
+  })();
+</script>

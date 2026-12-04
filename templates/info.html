@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>The Palace Museum</title>
+</head>
+<body data-nav="{{nav}}">
+<!--#include header-->
+<main class="x-container">
+  <section class="bread-mod"><div class="l-wrap"><a href="/" data-i18n="nav.home">Home</a><span class="sep">&gt;</span><span id="bc"></span></div></section>
+  <section class="info-page"><div class="l-wrap"><div class="box">
+    <div data-page="326" class="hide">
+      <h1>Privacy Policy</h1>
+      <div class="article">
+        <p>This replica website is a student project for the course IEMS5731 Software Design and Development. It is not operated by, or affiliated with, the Palace Museum.</p>
+        <p><b>What is stored in your browser.</b> The site uses your browser's local storage for: your cookie choice, your language (English / 简体中文), your accessibility settings and your preferred collection view. Nothing is sent to third-party analytics services.</p>
+        <p><b>What is stored on the server.</b> If you submit the feedback form, the text you enter, and optionally your name and email, are saved in the local SQLite database of this demo, together with the page you were on. If you use the demo ticket booking, the visit date, visitor names, passport/ID numbers and your email are saved so that the booking can be looked up or cancelled. Passport numbers are shown masked when a booking is displayed.</p>
+        <p><b>Verification codes.</b> A short-lived cookie (<code>cap</code>) links the verification code image to your form submission. It expires after 10 minutes.</p>
+        <p>The project runs on a local computer for classroom demonstration; data is not shared and can be deleted by removing <code>data/dpm.sqlite3</code>.</p>
+      </div>
+    </div>
+    <div data-page="304" class="hide">
+      <h1>Contact Us</h1>
+      <div class="article">
+        <p><b>The Palace Museum</b><br>4 Jingshan Qianjie, Beijing 100009, China<br>Information: (8610) 400-950-1925<br>E-mail: gugong@dpm.org.cn</p>
+        <p>Ticketing enquiries: bookingticket@dpm.org.cn</p>
+        <p>For comments about this replica, please use the feedback button at the bottom right of every page.</p>
+      </div>
+    </div>
+    <div data-page="327" class="hide">
+      <h1>Image Services</h1>
+      <div class="article">
+        <p>Images of objects in the Palace Museum's collection are the property of the Palace Museum. Requests to use images for publication, research or exhibition should be made to the Palace Museum's image services.</p>
+        <p>All images shown in this replica were taken from the museum's international website (intl.dpm.org.cn) for teaching demonstration only, and are credited on each object page with a link back to the original.</p>
+      </div>
+    </div>
+  </div></div></section>
+</main>
+<!--#include footer-->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var id = String(PM.idFromPath()), el = PM.$('[data-page="' + id + '"]');
+  if (el) { el.classList.remove('hide'); var t = el.querySelector('h1').textContent; PM.$('#bc').textContent = t; document.title = t + '_The Palace Museum'; }
+});
+</script>
+</body>
+</html>

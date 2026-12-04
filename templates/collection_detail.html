@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>The Palace Museum</title>
+</head>
+<body data-nav="{{nav}}">
+<!--#include header-->
+<main class="x-container">
+  <section class="bread-mod"><div class="l-wrap"><a href="/" data-i18n="nav.home">Home</a><span class="sep">&gt;</span><a href="/collection_list.html" data-i18n="nav.collection">Collection</a><span class="sep">&gt;</span><a id="bcCat" href="/collection_list.html"></a></div></section>
+  <section class="collection_detail1">
+    <div class="l-wrap"><img class="main-img" id="mainImg" alt=""></div>
+    <a class="arrow-btn nav prev hide" id="navPrev" aria-label="Previous object"><svg class="icon"><use href="#i-left"/></svg></a>
+    <a class="arrow-btn nav next hide" id="navNext" aria-label="Next object"><svg class="icon"><use href="#i-right"/></svg></a>
+    <button type="button" class="full" id="fullBtn" aria-label="View full screen" title="View full screen"><svg class="icon"><use href="#i-full"/></svg></button>
+  </section>
+  <section class="collection_detail2">
+    <div class="box" id="detailBox"><div class="loading" data-i18n="common.loading">Loading</div></div>
+  </section>
+  <section class="collection_detail3">
+    <div class="l-wrap">
+      <div class="tit36 fft" data-i18n="cd.rec">Relevant Recommendations</div>
+      <div class="rec-list" id="recList"></div>
+    </div>
+  </section>
+</main>
+<!--#include footer-->
+<script src="/js/pages/collection_detail.js?v={{v}}"></script>
+</body>
+</html>

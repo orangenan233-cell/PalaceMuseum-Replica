@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>The Palace Museum</title>
+</head>
+<body data-nav="{{nav}}">
+<!--#include header-->
+<main class="x-container">
+  <section class="bread-mod"><div class="l-wrap"><a href="/" data-i18n="nav.home">Home</a><span class="sep">&gt;</span><a href="/exhibition/whats_on.html" data-i18n="nav.whatson">What's On</a><span class="sep">&gt;</span><a id="bc2"></a></div></section>
+  <section class="exhibitions_detail2"><div class="l-wrap"><div class="box" id="art"><div class="loading" data-i18n="common.loading">Loading</div></div></div></section>
+  <section class="exhibitions_detail4"><div class="l-wrap"><div class="tabs"><button type="button" class="cur" id="othersT"></button></div><div class="card3" id="others"></div></div></section>
+</main>
+<!--#include footer-->
+<script>
+(function () {
+  var P = window.PM, $ = P.$, esc = P.esc;
+  var kind = /galleries/.test(location.pathname) ? 'galleries' : 'halls';
+  var base = kind === 'galleries' ? '/galleries/details/' : '/hallsinfo/';
+  document.addEventListener('DOMContentLoaded', function () {
+    var label = kind === 'galleries' ? P.t('w.galleries', 'Galleries') : P.t('w.halls', 'Period Halls');
+    $('#bc2').textContent = label; $('#bc2').href = kind === 'galleries' ? '/exhibition/whats_on.html#whats_on4' : '/article/halls/list.html';
+    $('#othersT').textContent = label;
+    P.api('/api/' + kind + '/' + P.idFromPath()).then(function (p) {
+      document.title = p.title + '_The Palace Museum';
+      $('#art').innerHTML = '<div class="tit">' + P.safeInline(p.title.replace(/\((\w[\w ]*)\)/, '(<i>$1</i>)')) + '</div><div class="meta"></div>' +
+        '<div class="cover"><img src="' + esc(p.image) + '" alt=""></div><div class="article">' + (P.cleanHtml(p.body) || '') + '</div>';
+      P.lazy($('#art'));
+      $('#others').innerHTML = p.others.filter(function (o) { return o.id; }).slice(0, 3).map(function (o) {
+        return '<a class="trans-scale" href="' + base + o.id + '.html"><div class="img ratio"><img data-src="' + esc(o.image) + '" alt=""></div><div class="t">' + esc(o.title) + '</div></a>';
+      }).join('');
+      P.lazy($('#others'));
+    }).catch(function (e) { $('#art').innerHTML = '<div class="empty-data">' + esc(e.message) + '</div>'; });
+  });
+})();
+</script>
+</body>
+</html>

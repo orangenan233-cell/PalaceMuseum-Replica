@@ -1,0 +1,77 @@
+{
+ "_note": "Fallback content copied from intl.dpm.org.cn (Dec 2026) for when tools/fetch_site.py has not been run. Course demo use only.",
+ "news": [
+  {"id": 148655, "date": "2026-08-08", "title": "Notice of Temporary Closure for the Woodblock Printing Gallery",
+   "summary": "Dear visitors, Due to routine maintenance, the Woodblock Printing Gallery, housed in the southeast Chonglou (the lofty pavilion in the southeast corner of the courtyard) and its adjacent Chaofang (the row of low-rise buildings) on the east side of the Gate of Manifest Virtue (Zhaode men), will be temporarily closed from August 11 to September 14. The Palace Museum August 8, 2026",
+   "image": "/Uploads/Picture/2023/10/26/s6539d676a1c35.jpg",
+   "body": "<p>Dear visitors,</p><p>Due to routine maintenance, the Woodblock Printing Gallery, housed in the southeast <i>Chonglou</i> (the lofty pavilion in the southeast corner of the courtyard) and its adjacent <i>Chaofang</i> (the row of low-rise buildings) on the east side of the Gate of Manifest Virtue (<i>Zhaode men</i>), will be temporarily closed from August 11 to September 14.</p><p>The Palace Museum</p><p>August 8, 2026</p>"},
+  {"id": 148654, "date": "2026-07-31", "title": "Notice on the Restoration of the Gate of Supreme Harmony",
+   "summary": "Dear visitors, According to the preservation plan for historic buildings, the Gate of Supreme Harmony (Taihe men) will be closed for restoration starting August 3. We thank you for your understanding and support of the Palace Museum’s efforts to protect cultural heritage! Scan the QR code to explore Taihe men virtually.",
+   "image": "/Uploads/Picture/2023/10/26/s6539d676a1c35.jpg",
+   "body": "<p>Dear visitors,</p><p>According to the preservation plan for historic buildings, the Gate of Supreme Harmony (<i>Taihe men</i>) will be closed for restoration starting August 3.</p><p>We thank you for your understanding and support of the Palace Museum’s efforts to protect cultural heritage!</p><p>Scan the QR code to explore <i>Taihe men</i> virtually.</p>"},
+  {"id": 148650, "date": "2026-06-15", "title": "Notice on the Temporary Closure of the Ceramics Gallery in the Hall of Martial Valor (Wuying dian)",
+   "summary": "Dear visitors, As part of the Palace Museum’s ongoing conservation efforts, maintenance will be conducted on the interior ceiling of the Hall of Martial Valor (Wuying dian). The Ceramics Gallery will be temporarily closed during this period.",
+   "image": "/Uploads/Picture/2024/03/25/s6600e8b47c09c.jpg",
+   "body": "<p>Dear visitors,</p><p>As part of the Palace Museum’s ongoing conservation efforts, maintenance will be conducted on the interior ceiling of the Hall of Martial Valor (<i>Wuying dian</i>). The Ceramics Gallery will be temporarily closed during this period.</p><p>We apologize for any inconvenience caused.</p><p>The Palace Museum</p>"},
+  {"id": 148647, "date": "2026-05-18", "title": "'The Forbidden City and Its People: Exploring Chinese Heritage with the Palace Museum' — A New Series of Free English-Language Courses Launches on Overseas Online Platform",
+   "summary": "The Palace Museum embodies the cultural genes of the Chinese nation and stands as a hallmark of Chinese civilization. To help the world better understand Chinese civilization and the Chinese nation, the Palace Museum, in collaboration with the University of Stirling (UK), has produced a free English-language course series.",
+   "image": "/Uploads/Picture/2026/05/15/u6a06d27395fb7_2851_1597_79_0.jpg",
+   "body": "<p>The Palace Museum embodies the cultural genes of the Chinese nation and stands as a hallmark of Chinese civilization. To help the world better understand Chinese civilization and the Chinese nation, the Palace Museum, in collaboration with the University of Stirling (UK), has produced a free English-language course series titled “The Forbidden City and Its People: Exploring Chinese Heritage with the Palace Museum”. The series of courses was launched for trial operation on overseas online learning platform on April 13, open to users worldwide free of charge. It will be officially released on the multilingual website of the Palace Museum starting from 18 May. Visitors can click the course link on the homepage to watch them.</p><p>The course consists of six modules:</p><ul><li>Introduction to the Forbidden City: Architecture and Construction</li><li>Focus on Design: Specialised Buildings, Decorations and Interiors</li><li>The Emperors of the Ming and Qing Dynasties and Their Stories</li><li>Imperial Women in the Forbidden City</li><li>Workers in the Forbidden City: Courtiers and Servants</li><li>From the Forbidden City to the Palace Museum</li></ul>"},
+  {"id": 148646, "date": "2026-04-23", "title": "Exhibition “Divine Steeds: The World of Horses in the Palace Museum’s Painting and Calligraphy Collections” Opens",
+   "summary": "The exhibition “Divine Steeds: The World of Horses in the Palace Museum’s Painting and Calligraphy Collections” opened on April 22 at the Gallery of Painting and Calligraphy of the Hall of Literary Brilliance (Wenhua dian) in the Palace Museum.",
+   "image": "/Uploads/Picture/2026/05/06/s69faa12a8f427_1603_899_12_0.jpg",
+   "body": "<p>The exhibition “Divine Steeds: The World of Horses in the Palace Museum’s Painting and Calligraphy Collections” opened on April 22 at the Gallery of Painting and Calligraphy of the Hall of Literary Brilliance (<i>Wenhua dian</i>) in the Palace Museum.</p><p>Running from April 22 to June 21, 2026, the exhibition brings together paintings and calligraphy on the theme of horses from the Palace Museum’s collection.</p>"}
+ ],
+ "featured": [{"id": 63381}],
+ "exhibitions": [
+  {"id": 63381, "status": "current", "title": "The Ceramics Gallery of the Palace Museum", "dates": "", "venue": "Hall of Martial Valor (Wuying dian)", "venue_html": "Hall of Martial Valor (<i>Wuying dian</i>)", "image": "/Uploads/Picture/2022/12/27/s63aac86034f16.jpg", "body": "<p>The Ceramics Gallery of the Palace Museum is located in the Hall of Martial Valor (<i>Wuying dian</i>). <b>Temporary Closure.</b></p>"},
+  {"id": 148463, "status": "current", "title": "Benevolence in Motion: Artifacts Donated to the Palace Museum", "dates": "", "venue": "Palace of Great Benvolence (Jingren gong)", "venue_html": "Palace of Great Benvolence (<i>Jingren gong</i>)", "image": "/Uploads/Picture/2025/10/24/s68fb2981e3f2b.jpg", "body": "<p>Benevolence in Motion: Artifacts Donated to the Palace Museum, Palace of Great Benevolence (<i>Jingren gong</i>).</p>"},
+  {"id": 137432, "status": "current", "title": "Artistry and Ingenuity: The History and Conservation of the Qianlong Garden", "dates": "", "venue": "Hall of Palace of Tranquil Longevity (Ningshou gong)", "venue_html": "Hall of Palace of Tranquil Longevity (<i>Ningshou gong</i>)", "image": "/Uploads/Picture/2025/10/17/s68f1f1f13e033.jpg", "body": "<p>Artistry and Ingenuity: The History and Conservation of the Qianlong Garden.</p>"},
+  {"id": 97925, "status": "current", "title": "Exhibition on guqin culture opens at Palace Museum", "dates": "2023-11-28 ~", "venue": "Palace of Accumulated Purity (Zhongcui gong)", "venue_html": "Palace of Accumulated Purity (<i>Zhongcui gong</i>)", "image": "/Uploads/Picture/2023/12/04/s656d4231dce68.jpg", "body": "<p>Exhibition on <i>guqin</i> culture opens at Palace Museum.</p>"},
+  {"id": 148657, "status": "previous", "title": "Defining the Classics: A Journey to Tang and Song Calligraphy and Paintings", "dates": "2026-09-01 ~ 2026-11-01", "venue": "Hall of Literary Brilliance (Wenhua dian)", "venue_html": "Hall of Literary Brilliance (<i>Wenhua dian</i>)", "image": "/Uploads/Picture/2026/08/31/s6a9528f694030.jpg", "body": ""},
+  {"id": 148648, "status": "previous", "title": "Divine Steeds: The World of Horses in the Palace Museum’s Painting and Calligraphy", "dates": "2026-04-22 ~ 2026-06-21", "venue": "Hall of Literary Brilliance (Wenhua dian)", "venue_html": "Hall of Literary Brilliance (<i>Wenhua dian</i>)", "image": "/Uploads/Picture/2026/05/06/s69fb03110a13c.png", "body": "<p>The exhibition “Divine Steeds: The World of Horses in the Palace Museum’s Painting and Calligraphy Collections” opened on April 22 at the Gallery of Painting and Calligraphy of the Hall of Literary Brilliance (<i>Wenhua dian</i>) in the Palace Museum.</p><p>Running from April 22 to June 21, 2026, the exhibition brings together paintings and calligraphy on the theme of horses.</p>"},
+  {"id": 148644, "status": "previous", "title": "Beyond Time: The History, Culture and Art of Sakya Monastery", "dates": "2026-02-10 ~ 2026-05-10", "venue": "Meridian Gate (Wu men)", "venue_html": "Meridian Gate (<i>Wu men</i>)", "image": "/Uploads/Picture/2026/02/14/s69902b51dd5fa.jpg", "body": ""},
+  {"id": 148526, "status": "previous", "title": "Flourishing Times, New Beginnings: A Visual Chronicle from Cultural Heritage to Enriched Life", "dates": "2025-11-25 ~ 2026-02-24", "venue": "Palace of Prolonging Happiness (Yanxi gong)", "venue_html": "Palace of Prolonging Happiness (<i>Yanxi gong</i>)", "image": "/Uploads/Picture/2025/12/02/s692e837353a6b.jpg", "body": ""},
+  {"id": 148524, "status": "previous", "title": "Golden Friendship, Shared Brilliance: A Special Exhibition Celebrating the 50th Anniversary of Thai-Chinese Diplomatic Relations", "dates": "2025-11-18 ~ 2026-02-24", "venue": "The Palace Museum", "venue_html": "The Palace Museum", "image": "/Uploads/Picture/2025/11/24/s6923cc0678557.jpg", "body": ""},
+  {"id": 148518, "status": "previous", "title": "Beneath the Ninefold Walls: Archaeological Discoveries from the Imperial Workshops Site in the Forbidden City", "dates": "2025-11-04 ~ 2026-03-01", "venue": "Palace of Eternal Longevity (Yongshou gong)", "venue_html": "Palace of Eternal Longevity (<i>Yongshou gong</i>)", "image": "/Uploads/Picture/2025/11/14/s6916e1a31e2c2.jpg", "body": ""}
+ ],
+ "galleries": [
+  {"id": 322, "title": "The Ceramics Gallery", "image": "/Uploads/Picture/2022/12/05/s638dfc9b040a2.jpeg"},
+  {"id": 319, "title": "The Treasure Gallery", "image": "/Uploads/Picture/2022/12/29/s63ad64afb7279.png"},
+  {"id": 317, "title": "The Sculpture Gallery", "image": "/Uploads/Picture/2022/12/29/s63ad67e03addb.png"},
+  {"id": 311, "title": "The Gallery of Clocks", "image": "/Uploads/Picture/2022/12/29/s63ad6d7881d5b.png"},
+  {"id": 0, "title": "The Woodblock Printing Galley", "image": "/Uploads/Picture/2023/11/21/s655c17fd9585b_989_557_28_3.jpg"},
+  {"id": 309, "title": "The Furniture Gallery", "image": "/Uploads/Picture/2023/12/08/s657284d51472e_1602_901_125_0.jpg"}
+ ],
+ "halls": [
+  {"id": 378, "title": "Palace of Longevity and Health (Shoukang gong)", "image": "/Uploads/Picture/2022/12/29/s63ad5e10402c2.png"},
+  {"id": 373, "title": "Palace of Gathered Elegance (Chuxiu gong)", "image": "/Uploads/Picture/2022/12/11/s63959f5fe659e.jpg"},
+  {"id": 371, "title": "Palace of Earthly Tranquility (Kunning gong)", "image": "/Uploads/Picture/2022/12/22/s63a44bcc0af43.png"}
+ ],
+ "admin": [
+  {"name": "Wang Xudong", "title": "Director", "bio": "Wang Xudong, male, Han ethnicity, was born in February 1967. He holds a postgraduate degree and a doctorate in engineering and is now a senior research fellow in museology. Wang is a member of the Communist Party of China (CPC). He is currently an alternate member of the 20th CPC Central Committee, a member of the Party Leadership Group of the Ministry of Culture and Tourism, and the director of the Palace Museum (sub-ministerial level)."},
+  {"name": "Zhang Yongxin", "title": "Secretary of the CPC Palace Museum Committee", "bio": "Zhang Yongxin, male, Han ethnicity, was born in April 1969. He holds a master’s degree in education. Zhang is a member of the Communist Party of China (CPC) and currently serves as secretary of the CPC Palace Museum Committee."},
+  {"name": "Zhu Hongwen", "title": "Deputy Director", "bio": "Zhu Hongwen, female, Han ethnicity, was born in October 1971. She holds a master’s degree in history and is now a senior research fellow in museology. Zhu is a member of the Communist Party of China and she currently serves as deputy director of the Palace Museum."},
+  {"name": "Wang Yuegong", "title": "Deputy Director", "bio": ""},
+  {"name": "Luo Xianliang", "title": "Deputy Secretary of the Communist Party of China Palace Museum Committee, Deputy Director", "bio": ""},
+  {"name": "Li Jun", "title": "Deputy Director", "bio": ""},
+  {"name": "Su Yi", "title": "Deputy Director", "bio": ""},
+  {"name": "Liang Yun", "title": "Secretary of the CPC Palace Museum Committee for Discipline Inspection", "bio": ""}
+ ],
+ "videos": [
+  {"title": "Masonry: Endurance in Stability", "poster": "/Uploads/Picture/2023/03/01/s63fefc991d46e.jpg", "src": "/Uploads/Media/2023/05/14/m646023b4e915d.mp4"},
+  {"title": "Earthworks: Embracing the World", "poster": "/Uploads/Picture/2023/03/01/s63fee39de9dce.jpg", "src": ""},
+  {"title": "Scaffolding: Mutual Reinforcement", "poster": "/Uploads/Picture/2023/03/01/s63fee39b4fc72.jpg", "src": ""},
+  {"title": "Carpentry: Dimensional Harmony", "poster": "/Uploads/Picture/2023/03/01/s63fee39b31830.jpg", "src": ""},
+  {"title": "Tilework: Activity in Stillness", "poster": "/Uploads/Picture/2023/03/01/s63fee59074a11.jpg", "src": ""},
+  {"title": "Painting: Regularity of Dimension", "poster": "/Uploads/Picture/2023/03/01/s63fef92980944.jpg", "src": ""},
+  {"title": "Color Painting: Splendid Adornment", "poster": "/Uploads/Picture/2023/03/01/s63fee36cf1ad3.jpg", "src": ""},
+  {"title": "Papering: Supple Exterior, Sturdy Interior", "poster": "/Uploads/Picture/2023/03/01/s63fee36ab28bf.jpg", "src": ""}
+ ],
+ "calendar": [
+  ["2027-02-05", "closed", "Chinese New Year's Eve"],
+  ["2027-02-08", "open", "Spring Festival holiday"],
+  ["2027-01-04", "closed", "Irregular closure (demo)"],
+  ["2026-12-28", "open", "Open Monday (demo)"]
+ ]
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>Tickets_The Palace Museum</title>
+</head>
+<body data-nav="{{nav}}">
+<!--#include header-->
+<main class="x-container">
+  <section class="bread-mod"><div class="l-wrap"><a href="/" data-i18n="nav.home">Home</a><span class="sep">&gt;</span><a href="/visit.html" data-i18n="nav.visit">Visit</a><span class="sep">&gt;</span><span data-i18n="tk.title">Book Tickets</span></div></section>
+  <section class="tk">
+    <div class="l-wrap">
+      <div class="grid">
+        <div>
+          <h2 data-i18n="tk.title">Book Tickets</h2>
+          <p style="color:#888;font-size:14px;max-width:760px">Demo booking system for the course replica: it checks opening days, the 40,000-visitor daily limit and duplicate visitors, but issues no real tickets and takes no payment. On the real website this button leads to the museum's separate ticketing platform.</p>
+          <form id="tkForm" novalidate>
+            <h3 data-i18n="tk.date">Choose your visit date</h3>
+            <div class="form-item" data-f="date"><div class="days" id="days"></div><div class="msg"></div></div>
+            <h3 data-i18n="tk.visitors">Visitors</h3>
+            <div class="form-item" data-f="visitors"><div id="visitors"></div><button type="button" class="add-v" id="addV" data-i18n="tk.add">+ Add a visitor</button><div class="msg"></div></div>
+            <h3 data-i18n="tk.email">Contact email</h3>
+            <div class="form-item" data-f="email"><input class="f-input" name="email" type="email" autocomplete="email" placeholder="name@example.com"><div class="msg"></div></div>
+            <div class="form-item" data-f="captcha"><div class="dt" data-i18n="fb.q6">Verification code</div>
+              <div class="captcha-row"><input class="f-input" name="captcha" maxlength="4" autocomplete="off"><img alt="Verification code" title="Click to refresh" data-captcha><button type="button" class="refresh" data-captcha-refresh aria-label="Refresh"><svg class="icon"><use href="#i-refresh"/></svg></button></div><div class="msg"></div></div>
+            <button class="submit" type="submit" style="margin-left:0" data-i18n="tk.pay">Confirm booking</button>
+          </form>
+          <div id="tkDone" class="hide"></div>
+          <div class="lookup">
+            <h3 data-i18n="tk.lookup">Find or cancel a booking</h3>
+            <form class="row2" id="lookForm"><input class="f-input" name="code" placeholder="Booking code, e.g. PM1205A1B2C3" required><input class="f-input" name="email" type="email" placeholder="Email used for booking" required>
+              <button class="btn-pill" type="submit" data-i18n="tk.find">Find</button></form>
+            <div id="lookOut" style="margin-top:20px"></div>
+          </div>
+        </div>
+        <aside class="summary" aria-live="polite">
+          <h3 style="margin-top:0" data-i18n="tk.summary">Your order</h3>
+          <div id="sum"></div>
+          <div class="note">Adult CNY 60 (Apr–Oct) / CNY 40 (Nov–Mar). Concession (students, seniors 60+): half price. Children under 6 or below 1.2 m: free. Up to 5 visitors per order. Tickets are not sold on the day of the visit.</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<!--#include footer-->
+<script src="/js/pages/tickets.js?v={{v}}"></script>
+</body>
+</html>

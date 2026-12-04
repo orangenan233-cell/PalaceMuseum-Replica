@@ -1,0 +1,18 @@
+# Keep repository text normalized while preserving native Windows launchers.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.command text eol=lf
+*.sh text eol=lf
+
+# Never attempt text conversion or textual diffs for binary assets.
+*.jar binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.mp4 binary

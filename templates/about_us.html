@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>About_The Palace Museum_The Palace Museum</title>
+</head>
+<body data-nav="{{nav}}">
+<!--#include header-->
+<main class="x-container">
+  <section><div class="page-banner"><img src="/Uploads/Picture/2022/12/02/s6389cf00ec35b_1584_545_48_0.jpg" alt="About"></div></section>
+  <section class="bread-mod"><div class="l-wrap"><a href="/" data-i18n="nav.home">Home</a><span class="sep">&gt;</span><span data-i18n="nav.about">About</span></div></section>
+  <section class="about_us3" id="about_us3">
+    <div class="l-wrap">
+      <div class="tit36 fft" data-i18n="ab.admin">Administration</div>
+      <div class="adm">
+        <div class="bar" id="admBar" role="tablist" aria-orientation="vertical"></div>
+        <div class="cont" id="admCont" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  <section class="about_us4" id="about_us4">
+    <div class="l-wrap">
+      <div class="card3">
+        <a class="trans-scale" href="/about_us.html#about_us4"><div class="img ratio"><img src="/Uploads/Picture/2022/12/29/s63ad55087d1a9.png" alt=""></div><div class="t" data-i18n="ab.departments">Departments</div></a>
+        <a class="trans-scale" href="/about_us.html#about_us4"><div class="img ratio"><img src="/Uploads/Picture/2022/12/29/s63ad55a2b928d.png" alt=""></div><div class="t" data-i18n="ab.academic">Academic Organizations</div></a>
+        <a class="trans-scale" href="/about_us.html#about_us4"><div class="img ratio"><img src="/Uploads/Picture/2022/12/06/s638ea9b7e9aac.jpg" alt=""></div><div class="t" data-i18n="ab.icom">ICOM International Training Centre for Museum Studies (ICOM-ITC)</div></a>
+      </div>
+    </div>
+  </section>
+</main>
+<!--#include footer-->
+<script>
+(function () {
+  var P = window.PM, $ = P.$, $$ = P.$$, esc = P.esc, list = [];
+  function show(i) {
+    $$('#admBar .it').forEach(function (el, k) { el.classList.toggle('cur', k === i); el.setAttribute('aria-selected', k === i); });
+    var a = list[i];
+    /* portraits of real people are deliberately not copied into the replica */
+    $('#admCont').innerHTML = '<div class="head"><div class="photo" aria-hidden="true"><svg class="icon"><use href="#i-person"/></svg></div>' +
+      '<div><div class="name">' + esc(a.name) + '</div><div class="role">' + esc(a.title) + '</div></div></div>' +
+      (a.bio ? '<div class="bio">' + esc(a.bio) + '</div>' : '');
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    P.api('/api/site').then(function (s) {
+      list = s.admin;
+      $('#admBar').innerHTML = list.map(function (a, i) {
+        return '<div class="it" role="tab" tabindex="0" data-i="' + i + '"><span class="n">' + esc(a.name) + '</span><span>' + esc(a.title) + '</span></div>';
+      }).join('');
+      $$('#admBar .it').forEach(function (el) {
+        el.addEventListener('click', function () { show(+el.dataset.i); });
+        el.addEventListener('keydown', function (e) {
+          var i = +el.dataset.i;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); var j = (i + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length; show(j); $$('#admBar .it')[j].focus(); }
+          if (e.key === 'Enter') show(i);
+        });
+      });
+      show(0);
+    });
+  });
+})();
+</script>
+</body>
+</html>

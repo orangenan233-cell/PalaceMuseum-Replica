@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>Collection_The Palace Museum</title>
+</head>
+<body data-nav="{{nav}}">
+<!--#include header-->
+<main class="x-container">
+  <section><div class="page-banner cl-banner"><img src="/Uploads/Picture/2025/04/30/s6811c6ec01e07.jpeg" alt="Collection"></div></section>
+  <section class="bread-mod"><div class="l-wrap"><a href="/" data-i18n="nav.home">Home</a><span class="sep">&gt;</span><span data-i18n="nav.collection">Collection</span></div></section>
+
+  <section class="collection_class2">
+    <div class="l-wrap">
+      <div class="tit36" data-i18n="cl.highlight">Highlight</div>
+      <div class="hl-strip" id="hlStrip"></div>
+    </div>
+  </section>
+
+  <section class="collection_class3" id="datalist">
+    <div class="l-wrap">
+      <aside class="cl-side" aria-label="Filters">
+        <form class="cl-search" id="clSearch" role="search">
+          <input type="search" name="q" placeholder="Search by name or number…" data-i18n-ph="cl.searchPh" aria-label="Search the collection">
+          <button type="submit" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+        </form>
+        <div class="fpanel open" data-panel="category">
+          <div class="ph" role="button" tabindex="0" aria-expanded="true"><div><span class="t" data-i18n="cl.category">Category</span><span class="n hide"></span></div><i class="arr"></i></div>
+          <div class="pb"><div class="pb-in" id="fCategory"></div></div>
+        </div>
+        <div class="fpanel" data-panel="period">
+          <div class="ph" role="button" tabindex="0" aria-expanded="false"><div><span class="t" data-i18n="cl.period">Period</span><span class="n hide"></span></div><i class="arr"></i></div>
+          <div class="pb"><div class="pb-in" id="fPeriod"></div></div>
+        </div>
+        <div class="fpanel" data-panel="color">
+          <div class="ph" role="button" tabindex="0" aria-expanded="false"><div><span class="t" data-i18n="cl.color">Color</span><span class="n hide"></span></div><i class="arr"></i></div>
+          <div class="pb"><div class="pb-in"><div class="colors" id="fColor"></div><a href="#" class="f-clear" id="fClear" data-i18n="cl.clear">Clear All</a></div></div>
+        </div>
+      </aside>
+      <div class="cl-main">
+        <div class="cl-bar">
+          <span class="count" id="clCount"></span>
+          <div class="chips" id="clChips"></div>
+          <div class="btns">
+            <button type="button" class="b on" data-view="grid" aria-label="Grid view" title="Grid view"><svg class="icon"><use href="#i-grid"/></svg></button>
+            <button type="button" class="b" data-view="list" aria-label="List view" title="List view"><svg class="icon"><use href="#i-list"/></svg></button>
+          </div>
+        </div>
+        <div id="clResults" aria-live="polite"><div class="loading" data-i18n="common.loading">Loading</div></div>
+        <div class="paging-mod" id="clPaging"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<!--#include footer-->
+<script src="/js/pages/collection_list.js?v={{v}}"></script>
+</body>
+</html>

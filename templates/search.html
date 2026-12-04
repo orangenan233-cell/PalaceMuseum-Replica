@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>Search_The Palace Museum</title>
+</head>
+<body data-nav="{{nav}}">
+<!--#include header-->
+<main class="x-container">
+  <section class="bread-mod"><div class="l-wrap"><a href="/" data-i18n="nav.home">Home</a><span class="sep">&gt;</span><span data-i18n="sr.title">Search</span></div></section>
+  <section class="sr">
+    <div class="l-wrap">
+      <form class="search-box" id="srForm" role="search">
+        <input type="search" name="q" autocomplete="off" placeholder="Search collection, news and exhibitions" data-i18n-ph="search.ph" aria-label="Search">
+        <button type="submit" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+      </form>
+      <div class="tabs" role="tablist">
+        <button type="button" data-t="all" data-i18n="sr.all">All</button>
+        <button type="button" data-t="collection" data-i18n="sr.coll">Collection</button>
+        <button type="button" data-t="news" data-i18n="sr.news">News</button>
+        <button type="button" data-t="exhibition" data-i18n="sr.ex">Exhibitions</button>
+      </div>
+      <div id="srOut" aria-live="polite"></div>
+      <div class="paging-mod" id="srPaging"></div>
+    </div>
+  </section>
+</main>
+<!--#include footer-->
+<script>
+(function () {
+  var P = window.PM, $ = P.$, $$ = P.$$, esc = P.esc;
+  var st = { q: P.q('q') || '', type: P.q('type') || 'all', page: +(P.q('page') || 1) };
+  function hl(text) {
+    var s = esc(text); if (!st.q) return s;
+    var terms = st.q.split(/\s+/).filter(Boolean).map(function (t) { return esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    return terms.length ? s.replace(new RegExp('(' + terms.join('|') + ')', 'gi'), '<mark>$1</mark>') : s;
+  }
+  function run(push) {
+    $$('.sr .tabs button').forEach(function (b) { b.classList.toggle('cur', b.dataset.t === st.type); });
+    $('#srForm').q.value = st.q;
+    if (push) history.pushState(null, '', '?' + new URLSearchParams({ q: st.q, type: st.type, page: st.page }));
+    if (!st.q) { $('#srOut').innerHTML = '<div class="empty-data">' + (P.lang() === 'zh' ? '请输入关键词' : 'Please enter a keyword.') + '</div>'; $('#srPaging').innerHTML = ''; return; }
+    $('#srOut').innerHTML = '<div class="loading">Loading</div>';
+    P.api('/api/search?' + new URLSearchParams({ q: st.q, type: st.type, page: st.page, pagesize: st.type === 'collection' ? 20 : 10 })).then(function (r) {
+      var h = '', zh = P.lang() === 'zh';
+      if (r.collections) {
+        var c = r.collections;
+        h += '<div class="grp"><h3>' + P.t('sr.coll', 'Collection') + ' <small style="font-size:16px;color:#999">(' + c.total + ')</small></h3>' +
+          (c.items.length ? '<div class="grid5">' + c.items.map(function (it) {
+            return '<a href="' + P.itemUrl(it) + '"><div class="pic"><img data-src="' + esc(it.thumb) + '" alt=""></div><div class="t">' + hl(it.title) + '</div><div class="p">' +
+              esc([zh ? it.category_zh : it.category_en, zh ? it.period_zh : it.period_en].filter(Boolean).join(' · ')) + '</div></a>';
+          }).join('') + '</div>' : '<div class="empty-data">0 results</div>');
+        if (st.type === 'all' && c.total > c.items.length) h += '<p style="margin-top:20px"><a class="btn-pill" href="?' + new URLSearchParams({ q: st.q, type: 'collection' }) + '">' + (zh ? '查看全部藏品结果' : 'See all collection results') + '</a></p>';
+        h += '</div>';
+        if (st.type === 'collection') P.pagination($('#srPaging'), c.page, c.pages, function (p) { st.page = p; run(true); window.scrollTo(0, 0); });
+      }
+      if (st.type !== 'collection') $('#srPaging').innerHTML = '';
+      if (r.news) h += '<div class="grp"><h3>' + P.t('sr.news', 'News') + ' <small style="font-size:16px;color:#999">(' + r.news.length + ')</small></h3><div class="lst">' +
+        (r.news.map(function (n) { return '<a href="/news/detail/' + n.id + '.html"><div class="t">' + hl(n.title) + '</div><div class="s">' + esc(n.date) + ' · ' + hl(n.summary.slice(0, 160)) + '…</div></a>'; }).join('') || '<div class="empty-data">0 results</div>') + '</div></div>';
+      if (r.exhibitions) h += '<div class="grp"><h3>' + P.t('sr.ex', 'Exhibitions') + ' <small style="font-size:16px;color:#999">(' + r.exhibitions.length + ')</small></h3><div class="lst">' +
+        (r.exhibitions.map(function (e) { return '<a href="/exhibition/details/' + e.id + '.html"><div class="t">' + hl(e.title) + '</div><div class="s">' + esc(e.dates || '') + ' ' + hl(e.venue || '') + '</div></a>'; }).join('') || '<div class="empty-data">0 results</div>') + '</div></div>';
+      $('#srOut').innerHTML = h; P.lazy($('#srOut'));
+    }).catch(function (e) { $('#srOut').innerHTML = '<div class="empty-data">' + esc(e.message) + '</div>'; });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    $('#srForm').addEventListener('submit', function (e) { e.preventDefault(); st.q = this.q.value.trim(); st.page = 1; run(true); });
+    $$('.sr .tabs button').forEach(function (b) { b.addEventListener('click', function () { st.type = b.dataset.t; st.page = 1; run(true); }); });
+    window.addEventListener('popstate', function () { st = { q: P.q('q') || '', type: P.q('type') || 'all', page: +(P.q('page') || 1) }; run(false); });
+    run(false);
+  });
+})();
+</script>
+</body>
+</html>

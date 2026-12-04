@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>Exhibition_The Palace Museum_The Palace Museum</title>
+</head>
+<body data-nav="{{nav}}">
+<!--#include header-->
+<main class="x-container">
+  <section class="bread-mod"><div class="l-wrap"><a href="/" data-i18n="nav.home">Home</a><span class="sep">&gt;</span><a href="/exhibition/whats_on.html" data-i18n="nav.whatson">What's On</a><span class="sep">&gt;</span><span>Exhibition</span></div></section>
+  <section class="exhibitions_list1"><div class="slider" id="featSlider"><div class="track" id="featTrack"></div><div class="dots" id="featDots"></div></div></section>
+  <section class="exhibitions_list2" id="tnav">
+    <div class="l-wrap">
+      <div class="tnav" role="tablist">
+        <button type="button" role="tab" data-status="current" data-i18n="ex.current">Current Exhibitions</button>
+        <button type="button" role="tab" data-status="previous" data-i18n="ex.previous">Previous Exhibitions</button>
+      </div>
+      <div id="exList"><div class="loading" data-i18n="common.loading">Loading</div></div>
+      <div class="paging-mod" id="exPaging"></div>
+    </div>
+  </section>
+</main>
+<!--#include footer-->
+<script>
+(function () {
+  var P = window.PM, $ = P.$, $$ = P.$$, esc = P.esc;
+  var status = P.q('type') === '2' ? 'previous' : 'current';
+  function row(e) {
+    var u = '/exhibition/details/' + e.id + '.html';
+    return '<div class="ex-row trans-scale"><div class="d">' + esc(e.dates || '') + '</div>' +
+      '<a class="img ratio" href="' + u + '"><img data-src="' + esc(e.image) + '" alt=""></a>' +
+      '<div class="c"><div class="t"><a href="' + u + '">' + esc(e.title) + '</a></div>' +
+      '<div class="s"><svg class="icon"><use href="#i-pin"/></svg><span>' + P.fmtVenue(e.venue_html || e.venue) + '</span></div></div></div>';
+  }
+  function load(page, push) {
+    $$('.tnav button').forEach(function (b) { var on = b.dataset.status === status; b.classList.toggle('cur', on); b.setAttribute('aria-selected', on); });
+    P.api('/api/exhibitions?status=' + status + '&pagesize=6&page=' + page).then(function (d) {
+      $('#exList').innerHTML = d.items.map(row).join('') || '<div class="empty-data">0 results</div>';
+      P.lazy($('#exList'));
+      P.pagination($('#exPaging'), d.page, d.pages, function (p) { load(p, true); window.scrollTo({ top: $('#tnav').offsetTop - 90, behavior: 'smooth' }); });
+      if (push) {
+        var qs = new URLSearchParams(); if (status === 'previous') qs.set('type', 2); if (d.page > 1) qs.set('page', d.page);
+        history.pushState(null, '', location.pathname + (qs.toString() ? '?' + qs : ''));
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    $$('.tnav button').forEach(function (b) { b.addEventListener('click', function () { status = b.dataset.status; load(1, true); }); });
+    load(+(P.q('page') || 1));
+    P.api('/api/exhibitions?status=all&pagesize=30').then(function (d) {
+      var f = d.items.filter(function (e) { return e.status === 'current'; }).slice(0, 4);
+      $('#featTrack').innerHTML = f.map(function (e) {
+        var u = '/exhibition/details/' + e.id + '.html';
+        return '<div class="slide"><a class="img ratio" href="' + u + '"><img src="' + esc(e.image) + '" alt=""></a><div class="c"><div class="pad">' +
+          '<div class="g popm">' + (e.id === 63381 ? 'Temporary Closure' : P.t('ex.current', 'Current Exhibitions')) + '</div>' +
+          '<div class="t"><a href="' + u + '">' + esc(e.title) + '</a></div><div class="s">' + P.fmtVenue(e.venue_html || e.venue) + '</div></div></div></div>';
+      }).join('');
+      P.lazy($('#featTrack'));
+      new P.Slider($('#featSlider'), { dots: $('#featDots'), auto: 6000 });
+    });
+  });
+  window.addEventListener('popstate', function () { status = P.q('type') === '2' ? 'previous' : 'current'; load(+(P.q('page') || 1)); });
+})();
+</script>
+</body>
+</html>

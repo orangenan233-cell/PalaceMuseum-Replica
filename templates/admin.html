@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>Admin_The Palace Museum replica</title>
+</head>
+<body data-nav="{{nav}}">
+<!--#include header-->
+<main class="x-container">
+  <section class="info-page"><div class="l-wrap">
+    <h1 class="fft" style="font-size:40px;font-weight:400;margin-bottom:24px">Admin · feedback &amp; bookings</h1>
+    <form id="tokForm" class="lookup row2" style="border:0;margin:0 0 30px;padding:0;display:flex;gap:10px"><input class="f-input" name="token" type="password" placeholder="Admin token" style="max-width:260px"><button class="btn-pill" type="submit">Load</button></form>
+    <div id="out"></div>
+  </div></section>
+</main>
+<!--#include footer-->
+<script>
+(function () {
+  var P = window.PM, esc = P.esc;
+  function table(rows, cols) {
+    if (!rows.length) return '<p style="color:#999;margin-bottom:30px">No records yet.</p>';
+    return '<table class="admin-t"><tr>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>' +
+      rows.map(function (r) { return '<tr>' + cols.map(function (c) { return '<td>' + esc(r[c]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+  }
+  document.getElementById('tokForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    P.api('/api/admin?token=' + encodeURIComponent(this.token.value)).then(function (d) {
+      document.getElementById('out').innerHTML = '<h3 class="fft" style="font-size:26px;font-weight:400;margin-bottom:12px">Feedback (' + d.feedback.length + ')</h3>' +
+        table(d.feedback, ['id', 'created_at', 'kind', 'part', 'type', 'text', 'name', 'email', 'page']) +
+        '<h3 class="fft" style="font-size:26px;font-weight:400;margin-bottom:12px">Bookings (' + d.bookings.length + ')</h3>' +
+        table(d.bookings, ['code', 'visit_date', 'quantity', 'total', 'status', 'created_at']) +
+        '<h3 class="fft" style="font-size:26px;font-weight:400;margin-bottom:12px">Tickets sold per day</h3>' + table(d.stats, ['visit_date', 'sold']);
+    }).catch(function (err) { P.toast(err.message); });
+  });
+})();
+</script>
+</body>
+</html>

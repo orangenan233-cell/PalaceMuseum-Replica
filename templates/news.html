@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>News_The Palace Museum_The Palace Museum</title>
+</head>
+<body data-nav="{{nav}}">
+<!--#include header-->
+<main class="x-container">
+  <section><div class="page-banner"><img src="/Uploads/Picture/2022/12/15/s639ad93c975f4.png" alt="News"></div></section>
+  <section class="bread-mod"><div class="l-wrap"><a href="/" data-i18n="nav.home">Home</a><span class="sep">&gt;</span><a href="/exhibition/whats_on.html" data-i18n="nav.whatson">What's On</a><span class="sep">&gt;</span><span data-i18n="nav.news">News</span></div></section>
+  <section class="news2" id="datalist">
+    <div class="l-wrap">
+      <div class="tit36 fft" data-i18n="w.news">News</div>
+      <div id="newsList"><div class="loading" data-i18n="common.loading">Loading</div></div>
+      <div class="paging-mod" id="newsPaging"></div>
+    </div>
+  </section>
+</main>
+<!--#include footer-->
+<script>
+(function () {
+  var P = window.PM, $ = P.$, esc = P.esc;
+  function load(page, push) {
+    P.api('/api/news?pagesize=6&page=' + page).then(function (d) {
+      $('#newsList').innerHTML = d.items.map(function (n) {
+        return '<a class="news-row trans-scale" href="/news/detail/' + n.id + '.html"><div class="y">' + esc(n.date) + '</div>' +
+          '<div class="img ratio"><img data-src="' + esc(n.image) + '" alt=""></div>' +
+          '<div class="rr"><div class="t">' + esc(n.title) + '</div><div class="p">' + esc(n.summary) + '</div></div></a>';
+      }).join('') || '<div class="empty-data">0 results</div>';
+      P.lazy($('#newsList'));
+      P.pagination($('#newsPaging'), d.page, d.pages, function (p) { load(p, true); window.scrollTo({ top: $('#datalist').offsetTop - 90, behavior: 'smooth' }); });
+      if (push) history.pushState(null, '', d.page > 1 ? '?page=' + d.page : location.pathname);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function () { load(+(P.q('page') || 1)); });
+  window.addEventListener('popstate', function () { load(+(P.q('page') || 1)); });
+})();
+</script>
+</body>
+</html>
