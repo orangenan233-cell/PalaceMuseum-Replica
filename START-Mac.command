@@ -9,8 +9,4 @@ if ! "$JAVA" -version >/dev/null 2>&1; then
   open "https://adoptium.net/temurin/releases/" 2>/dev/null
   printf "Press Enter to close..."; read _; exit 1
 fi
-if [ ! -f dpm-replica.jar ]; then
-  echo "dpm-replica.jar not found; building it from source..."
-  sh build.sh || { printf "Build failed. Press Enter to close..."; read _; exit 1; }
-fi
 "$JAVA" -jar dpm-replica.jar --open

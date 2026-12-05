@@ -11,7 +11,8 @@
   <section class="sr">
     <div class="l-wrap">
       <form class="search-box" id="srForm" role="search">
-        <input type="search" name="q" autocomplete="off" placeholder="Search collection, news and exhibitions" data-i18n-ph="search.ph" aria-label="Search">
+        <!-- FIX: keep the original search URL contract using keywords. -->
+        <input type="search" name="keywords" autocomplete="off" placeholder="Search collection, news and exhibitions" data-i18n-ph="search.ph" aria-label="Search">
         <button type="submit" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
       </form>
       <div class="tabs" role="tablist">
@@ -29,7 +30,7 @@
 <script>
 (function () {
   var P = window.PM, $ = P.$, $$ = P.$$, esc = P.esc;
-  var st = { q: P.q('q') || '', type: P.q('type') || 'all', page: +(P.q('page') || 1) };
+  var st = { q: P.q('keywords') || P.q('q') || '', type: P.q('type') || 'all', page: +(P.q('page') || 1) };
   function hl(text) {
     var s = esc(text); if (!st.q) return s;
     var terms = st.q.split(/\s+/).filter(Boolean).map(function (t) { return esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
@@ -37,8 +38,9 @@
   }
   function run(push) {
     $$('.sr .tabs button').forEach(function (b) { b.classList.toggle('cur', b.dataset.t === st.type); });
-    $('#srForm').q.value = st.q;
-    if (push) history.pushState(null, '', '?' + new URLSearchParams({ q: st.q, type: st.type, page: st.page }));
+    /* FIX v3: the input is named "keywords" (the original URL contract), not "q". */
+    $('#srForm').elements['keywords'].value = st.q;
+    if (push) history.pushState(null, '', '?' + new URLSearchParams({ keywords: st.q, type: st.type, page: st.page }));
     if (!st.q) { $('#srOut').innerHTML = '<div class="empty-data">' + (P.lang() === 'zh' ? '请输入关键词' : 'Please enter a keyword.') + '</div>'; $('#srPaging').innerHTML = ''; return; }
     $('#srOut').innerHTML = '<div class="loading">Loading</div>';
     P.api('/api/search?' + new URLSearchParams({ q: st.q, type: st.type, page: st.page, pagesize: st.type === 'collection' ? 20 : 10 })).then(function (r) {
@@ -50,7 +52,7 @@
             return '<a href="' + P.itemUrl(it) + '"><div class="pic"><img data-src="' + esc(it.thumb) + '" alt=""></div><div class="t">' + hl(it.title) + '</div><div class="p">' +
               esc([zh ? it.category_zh : it.category_en, zh ? it.period_zh : it.period_en].filter(Boolean).join(' · ')) + '</div></a>';
           }).join('') + '</div>' : '<div class="empty-data">0 results</div>');
-        if (st.type === 'all' && c.total > c.items.length) h += '<p style="margin-top:20px"><a class="btn-pill" href="?' + new URLSearchParams({ q: st.q, type: 'collection' }) + '">' + (zh ? '查看全部藏品结果' : 'See all collection results') + '</a></p>';
+        if (st.type === 'all' && c.total > c.items.length) h += '<p style="margin-top:20px"><a class="btn-pill" href="?' + new URLSearchParams({ keywords: st.q, type: 'collection' }) + '">' + (zh ? '查看全部藏品结果' : 'See all collection results') + '</a></p>';
         h += '</div>';
         if (st.type === 'collection') P.pagination($('#srPaging'), c.page, c.pages, function (p) { st.page = p; run(true); window.scrollTo(0, 0); });
       }
@@ -63,9 +65,9 @@
     }).catch(function (e) { $('#srOut').innerHTML = '<div class="empty-data">' + esc(e.message) + '</div>'; });
   }
   document.addEventListener('DOMContentLoaded', function () {
-    $('#srForm').addEventListener('submit', function (e) { e.preventDefault(); st.q = this.q.value.trim(); st.page = 1; run(true); });
+    $('#srForm').addEventListener('submit', function (e) { e.preventDefault(); st.q = this.elements['keywords'].value.trim(); st.page = 1; run(true); });
     $$('.sr .tabs button').forEach(function (b) { b.addEventListener('click', function () { st.type = b.dataset.t; st.page = 1; run(true); }); });
-    window.addEventListener('popstate', function () { st = { q: P.q('q') || '', type: P.q('type') || 'all', page: +(P.q('page') || 1) }; run(false); });
+    window.addEventListener('popstate', function () { st = { q: P.q('keywords') || P.q('q') || '', type: P.q('type') || 'all', page: +(P.q('page') || 1) }; run(false); });
     run(false);
   });
 })();

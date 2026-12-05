@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>The Palace Museum</title>
+</head>
+<body data-nav="{{nav}}">
+<!--#include header-->
+<main class="x-container">
+  <section class="bread-mod"><div class="l-wrap"><a href="/" data-i18n="nav.home">Home</a><span class="sep">&gt;</span><a href="/exhibition/whats_on.html" data-i18n="nav.whatson">What's On</a><span class="sep">&gt;</span><a href="/exhibition/whats_on.html#whats_on4" data-i18n="w.galleries">Galleries</a></div></section>
+  <!-- FIX: dedicated Gallery detail template. The generic article cover and Period Halls cards are gone. -->
+  <section class="detail-page" id="galleryDetail">
+    <div class="l-wrap">
+      <h1 class="detail-title" id="dpTitle"><span data-i18n="common.loading">Loading</span></h1>
+      <div class="detail-layout">
+        <div class="detail-main">
+          <div class="detail-body" id="dpBody"></div>
+          <button type="button" class="detail-show-all hide" id="dpShowAll">Show All Details</button>
+        </div>
+        <aside class="detail-side-card" id="dpMeta"></aside>
+      </div>
+      <div class="detail-tabs">
+        <div class="tab-buttons" role="tablist">
+          <button type="button" class="cur" data-tab="rel">Related Exhibitions</button>
+          <button type="button" data-tab="gal">Galleries</button>
+        </div>
+        <div class="detail-cards" id="dpRelated"></div>
+        <div class="detail-cards hide" id="dpGalleries"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<!--#include footer-->
+<script>
+(function () {
+  var P = window.PM, $ = P.$, $$ = P.$$, esc = P.esc;
+  function metaHtml(p) {
+    /* FIX: the original gallery detail shows a right-hand information card. */
+    var location = p.id === 322 ? 'Hall of Martial Valor (<i>Wuying dian</i>)' : (p.meta && p.meta.location) || '';
+    var dates = p.id === 322 ? '[ Temporary Closure ]' : ((p.meta && p.meta.dates) || '');
+    var price = (p.meta && p.meta.ticket_price) || 'Free';
+    var faq = (p.meta && p.meta.faq) || ['Photography allowed', 'Free WiFi'];
+    var h = '';
+    if (location) h += '<dl><dt>Location:</dt><dd>' + P.safeInline(location) + '</dd></dl>';
+    if (dates) h += '<dl><dt>Dates:</dt><dd>' + esc(dates) + '</dd></dl>';
+    h += '<dl><dt>Ticket Price</dt><dd>' + esc(price) + '</dd></dl>';
+    h += '<dl><dt>FAQ</dt><dd><ul>' + faq.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></dd></dl>';
+    return h;
+  }
+  function cards(list, kind) {
+    return list.filter(function (x) { return x.id; }).slice(0, 3).map(function (x) {
+      var href = kind === 'rel' ? '/exhibition/details/' + x.id + '.html' : '/galleries/details/' + x.id + '.html';
+      return '<a href="' + href + '" class="trans-scale"><div class="pic"><img data-src="' + esc(x.image) + '" alt=""></div><div class="t">' + esc(x.title) + '</div>' +
+        (kind === 'rel' ? '<div class="d">' + esc(x.dates || '') + '</div><div class="s">' + P.fmtVenue(x.venue || '') + '</div>' : '') + '</a>';
+    }).join('');
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var id = P.idFromPath();
+    Promise.all([P.api('/api/galleries/' + id), P.api('/api/exhibitions?status=all&pagesize=30')]).then(function (r) {
+      var p = r[0], ex = r[1].items || [];
+      document.title = p.title + '_The Palace Museum';
+      $('#dpTitle').textContent = p.title;
+      $('#dpBody').innerHTML = P.cleanHtml(p.body) || '';
+      $('#dpMeta').innerHTML = metaHtml(p);
+      $('#dpRelated').innerHTML = cards(ex, 'rel');
+      $('#dpGalleries').innerHTML = cards(p.others || [], 'gal');
+      P.lazy($('#dpRelated')); P.lazy($('#dpGalleries'));
+      setTimeout(function () {
+        var body = $('#dpBody'), btn = $('#dpShowAll');
+        if (body.scrollHeight > 360) { body.classList.add('clipped'); btn.classList.remove('hide'); }
+      }, 250);
+    }).catch(function (e) { $('#dpBody').innerHTML = '<div class="empty-data">' + esc(e.message) + '</div>'; });
+    $('#dpShowAll').addEventListener('click', function () {
+      var clipped = $('#dpBody').classList.toggle('clipped');
+      this.textContent = clipped ? 'Show All Details' : 'Show Fewer Details';
+    });
+    $$('.detail-tabs .tab-buttons button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('.detail-tabs .tab-buttons button').forEach(function (x) { x.classList.toggle('cur', x === b); });
+        $('#dpRelated').classList.toggle('hide', b.dataset.tab !== 'rel');
+        $('#dpGalleries').classList.toggle('hide', b.dataset.tab !== 'gal');
+        P.lazy(document);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

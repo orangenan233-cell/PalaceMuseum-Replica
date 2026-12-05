@@ -1,23 +1,23 @@
-/* Collection list: highlight strip, multi-select filters, keyword search, grid/list view,
+/* Collection list: highlight strip, multi-select filters, grid/list view,
    pagination. All state lives in the URL query string so filters survive reloads and the
    Back button restores the previous result set. */
 (function () {
   var P = window.PM, $ = P.$, $$ = P.$$, esc = P.esc;
   var F = null;                       // filter metadata from /api/filters
-  var state = { category: [], period: [], color: [], q: '', page: 1, view: 'grid' };
+  /* FIX: remove the demo-only keyword search state to match the original filter sidebar. */
+  var state = { category: [], period: [], color: [], page: 1, view: 'grid' };
   var PAGESIZE = 12, reqSeq = 0, lastData = null;
 
   function readUrl() {
     var u = new URLSearchParams(location.search);
     var list = function (k) { return (u.getAll(k).join(',')).split(',').filter(Boolean); };
     state.category = list('category'); state.period = list('period'); state.color = list('color');
-    state.q = u.get('q') || ''; state.page = Math.max(1, parseInt(u.get('page'), 10) || 1);
+    state.page = Math.max(1, parseInt(u.get('page'), 10) || 1);
     state.view = u.get('view') === 'list' ? 'list' : (P.store.get('pm_view', 'grid') === 'list' ? 'list' : 'grid');
   }
   function writeUrl(push) {
     var u = new URLSearchParams();
     ['category', 'period', 'color'].forEach(function (k) { if (state[k].length) u.set(k, state[k].join(',')); });
-    if (state.q) u.set('q', state.q);
     if (state.page > 1) u.set('page', state.page);
     if (state.view === 'list') u.set('view', 'list');
     var url = location.pathname + (u.toString() ? '?' + u : '');
@@ -36,7 +36,11 @@
       el.addEventListener('mouseenter', on); el.addEventListener('focus', on);
       el.addEventListener('click', function () {
         var h = items[i];
-        if (h.item_id) location.href = '/collection/' + h.item_id + '.html';
+        /* FIX: resolve the object's real url_prefix instead of forcing /collection/<id>. */
+        if (h.item_id) {
+          P.api('/api/collections/' + h.item_id).then(function (it) { location.href = P.itemUrl(it); })
+            .catch(function () { P.openViewer(h.image, el.querySelector('.p').textContent); });
+        }
         else P.openViewer(h.image, el.querySelector('.p').textContent);
       });
     });
@@ -84,7 +88,6 @@
   function syncChecks() {
     $$('input[data-kind]').forEach(function (inp) { inp.checked = state[inp.dataset.kind].indexOf(inp.value) >= 0; });
     $$('.color-dot').forEach(function (b) { b.classList.toggle('on', state.color.indexOf(b.dataset.hex) >= 0); });
-    $('#clSearch').q.value = state.q;
     $$('.cl-bar .b').forEach(function (b) { b.classList.toggle('on', b.dataset.view === state.view); });
     updateBadges();
   }
@@ -94,14 +97,12 @@
     state.category.forEach(function (s) { chips.push(['category', s, lookup(F.categories, s)]); });
     state.period.forEach(function (s) { chips.push(['period', s, lookup(F.periods, s)]); });
     state.color.forEach(function (s) { chips.push(['color', s, '<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#' + s + ';border:1px solid #ccc"></i> #' + s]); });
-    if (state.q) chips.push(['q', state.q, '“' + esc(state.q) + '”']);
     $('#clChips').innerHTML = chips.map(function (c) {
       return '<span class="chip">' + (c[0] === 'color' || c[0] === 'q' ? c[2] : esc(c[2])) + '<button type="button" data-k="' + c[0] + '" data-v="' + esc(c[1]) + '" aria-label="Remove filter">×</button></span>';
     }).join('');
     $$('#clChips button').forEach(function (b) {
       b.addEventListener('click', function () {
-        if (b.dataset.k === 'q') state.q = '';
-        else state[b.dataset.k] = state[b.dataset.k].filter(function (x) { return x !== b.dataset.v; });
+        state[b.dataset.k] = state[b.dataset.k].filter(function (x) { return x !== b.dataset.v; });
         state.page = 1; syncChecks(); load(true);
       });
     });
@@ -144,7 +145,6 @@
     writeUrl(push); renderChips(); updateBadges();
     var u = new URLSearchParams();
     ['category', 'period', 'color'].forEach(function (k) { if (state[k].length) u.set(k, state[k].join(',')); });
-    if (state.q) u.set('q', state.q);
     u.set('page', state.page); u.set('pagesize', PAGESIZE);
     var seq = ++reqSeq;
     $('#clResults').style.opacity = .5;
@@ -169,12 +169,8 @@
     });
     if (state.period.length) $('.fpanel[data-panel="period"]').classList.add('open');
     if (state.color.length) $('.fpanel[data-panel="color"]').classList.add('open');
-    $('#clSearch').addEventListener('submit', function (e) { e.preventDefault(); state.q = this.q.value.trim(); state.page = 1; load(true); });
-    var deb; $('#clSearch').q.addEventListener('input', function () {
-      var v = this.value.trim(); clearTimeout(deb);
-      deb = setTimeout(function () { if (v !== state.q) { state.q = v; state.page = 1; load(false); } }, 350);
-    });
-    $('#fClear').addEventListener('click', function (e) { e.preventDefault(); state.category = []; state.period = []; state.color = []; state.q = ''; state.page = 1; syncChecks(); load(true); });
+    /* FIX: no collection search box or debounce handler in the original page. */
+    $('#fClear').addEventListener('click', function (e) { e.preventDefault(); state.category = []; state.period = []; state.color = []; state.page = 1; syncChecks(); load(true); });
     $$('.cl-bar .b').forEach(function (b) {
       b.addEventListener('click', function () {
         state.view = b.dataset.view; P.store.set('pm_view', state.view);
@@ -191,3 +187,5 @@
       .catch(function (e) { $('#clResults').innerHTML = '<div class="empty-data">' + esc(e.message) + '</div>'; });
   });
 })();
+
+
