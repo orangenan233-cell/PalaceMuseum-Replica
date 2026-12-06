@@ -158,7 +158,7 @@ img.lazy.loaded{opacity:1}
 .dots button{width:40px;height:24px;position:relative}
 .dots button::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:rgba(255,255,255,.45);transition:background .3s}
 .dots button.on::before{background:#fff}
-.home2{padding:0}
+.home2{padding:0;margin-top:80px}
 .home2 .img-wrap{position:relative;height:503px;overflow:hidden}
 .home2 .img-wrap>img{width:100%;height:100%;object-fit:cover}
 .home2 .img-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.1) 55%,transparent)}
@@ -716,6 +716,7 @@ a.paging-item:hover{color:var(--red)}
   .ex-car .arrow-btn{right:29%}
 }
 @media (max-width:1280px){
+  .home2{margin-top:50px}
   :root{--gutter:30px}
   .nav-mod{margin-left:40px}
   .nav-lv1-link{padding:0 18px;font-size:18px}
@@ -749,6 +750,7 @@ a.paging-item:hover{color:var(--red)}
   .sitemap .cols{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:768px){
+  .home2{margin-top:40px}
   :root{--gutter:16px;--header-h:60px}
   body{font-size:14px}
   .x-header .logo{width:120px}
