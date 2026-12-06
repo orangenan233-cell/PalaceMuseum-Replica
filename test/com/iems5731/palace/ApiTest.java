@@ -11,6 +11,9 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -248,13 +251,12 @@ public class ApiTest {
 
     public void testQuota() throws Exception {
         String date = String.valueOf(nextOpenDay().get("date"));
-        // fill the day with one booking of 40,000 tickets directly through the store file
-        Path f = runtime.resolve("bookings.json");
-        List<Object> rows = Files.exists(f) ? (List<Object>) Json.parse(Files.readString(f)) : new ArrayList<>();
-        rows.add(Map.of("code", "FULLDAY", "visit_date", date, "quantity", 40000, "email", "q@q.com", "total", 0,
-                "status", "paid", "created_at", "", "visitors", List.of()));
         stopServer();
-        Files.writeString(f, Json.stringify(rows));
+        try (Connection c = DriverManager.getConnection("jdbc:sqlite:" + runtime.resolve("palace-museum.sqlite3"));
+             PreparedStatement p = c.prepareStatement("INSERT INTO bookings(code,visit_date,quantity,email,total,status,created_at) VALUES(?,?,?,?,?,?,?)")) {
+            p.setString(1, "FULLDAY"); p.setString(2, date); p.setInt(3, 40000); p.setString(4, "q@q.com");
+            p.setInt(5, 0); p.setString(6, "paid"); p.setString(7, ""); p.executeUpdate();
+        }
         startServer();
         Res r = post("/api/bookings", Map.of("date", date, "email", "z@z.com", "captcha", solveCaptcha(),
                 "visitors", List.of(Map.of("name", "Late", "passport", "LATE12345", "type", "adult"))));

@@ -1,7 +1,7 @@
 package com.iems5731.palace.service;
 
 import com.iems5731.palace.http.HttpError;
-import com.iems5731.palace.repo.JsonFileStore;
+import com.iems5731.palace.repo.SqliteDatabase;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -13,17 +13,17 @@ import java.util.regex.Pattern;
 
 import static com.iems5731.palace.http.Request.str;
 
-/** "Suggestion Feedback" (object pages) and general feedback, validated and stored on disk. */
+/** "Suggestion Feedback" (object pages) and general feedback, validated and stored in SQLite. */
 public class FeedbackService {
     public static final List<String> PARTS = List.of("Image", "Object", "Information", "Object Location", "Other");
     public static final List<String> TYPES = List.of("Factual Error", "Offensive Problematic Content", "Providing Additional Information", "Other");
     static final Pattern EMAIL = Pattern.compile("^[^@\\s]{1,64}@[^@\\s]{1,255}\\.[A-Za-z]{2,}$");
 
-    private final JsonFileStore store;
+    private final SqliteDatabase database;
     private final CaptchaService captcha;
 
-    public FeedbackService(JsonFileStore store, CaptchaService captcha) {
-        this.store = store;
+    public FeedbackService(SqliteDatabase database, CaptchaService captcha) {
+        this.database = database;
         this.captcha = captcha;
     }
 
@@ -42,7 +42,6 @@ public class FeedbackService {
         if (!errors.isEmpty()) throw new HttpError(422, "Please check the form.", errors);
 
         Map<String, Object> row = new LinkedHashMap<>();
-        row.put("id", store.nextId());
         row.put("kind", kind);
         row.put("part", str(body, "part"));
         row.put("type", str(body, "type"));
@@ -53,11 +52,11 @@ public class FeedbackService {
         row.put("item_id", str(body, "item_id"));
         row.put("created_at", LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString());
         row.put("ip", ip);
-        store.add(row);
+        row.put("id", database.addFeedback(row));
         return Map.of("ok", true, "id", row.get("id"), "message", "Thank you for your feedback!");
     }
 
-    public List<Map<String, Object>> all() { return store.all(); }
+    public List<Map<String, Object>> all() { return database.allFeedback(); }
 
     private static String truncate(String s, int n) { return s.length() > n ? s.substring(0, n) : s; }
 }

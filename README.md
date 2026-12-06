@@ -23,8 +23,8 @@ To stop: close the window (or press `Ctrl + C`).
 
 On a fresh clone, the start script builds `dpm-replica.jar` from source automatically. The generated JAR is not stored in Git. After it has been built, the equivalent manual command is `java -jar dpm-replica.jar` (options: `--port 9000`, `--open`).
 
-- Nothing else to install: no Maven or database server. Most content works offline; the Home hero and Explore videos stream from the original site and therefore need an Internet connection.
-- Feedback and ticket bookings are saved in `data/runtime/` and survive restarts.
+- Nothing else to install: no Maven, SQLite installation or database server. SQLite JDBC is included under `lib/`. Most content works offline; the Home hero and Explore videos stream from the original site and therefore need an Internet connection.
+- Bookings, ticket quota usage, feedback and the collection catalogue are stored in `data/runtime/palace-museum.sqlite3` and survive restarts. This runtime database and its WAL/SHM files are ignored by Git.
 - Admin view: <http://127.0.0.1:8000/admin.html>, token `iems5731`.
 - macOS may block the `.command` file the first time: right-click it → **Open** → **Open**.
 
@@ -34,21 +34,22 @@ On a fresh clone, the start script builds `dpm-replica.jar` from source automati
 PalaceMuseum-Replica/
 ├── START-Windows.bat · START-Mac.command · start.sh     start the site
 ├── dpm-replica.jar          generated server build (created locally; ignored by Git)
-├── build.bat · build.sh     rebuild the jar after editing Java code; add "test" to run the tests
+├── build.bat · build.sh     rebuild the jar; add "test" to run 16 API tests and SQLite tests
 ├── src/com/iems5731/palace/ Java source (about 1,800 lines, no third-party libraries)
 │   ├── App.java             entry point: wiring, HTTP server, error handling, port fallback
 │   ├── controller/          URL → service: PageController, CollectionController, ArticleController, FormController
 │   ├── service/             business rules: collection search, articles, tickets, feedback, captcha, paging
-│   ├── repo/                data access: ContentRepository (site-data.json), JsonFileStore (feedback, bookings)
+│   ├── repo/                data access: static JSON seed + SQLite persistence
 │   ├── http/                Request, Response, Router, HttpError (on top of the JDK's com.sun.net.httpserver)
 │   ├── web/                 TemplateEngine (server-side includes), StaticFiles (ETag, MIME types, traversal guard)
 │   └── json/                Json — our own JSON parser / serialiser
 ├── test/…/ApiTest.java      16 API tests (plain Java, no JUnit)
 ├── templates/               one HTML template per page type + partials/ (head, header, footer)
 ├── static/                  css/main.css, js/ (vanilla JavaScript), fonts/, and the images from the original site
+├── lib/                     bundled SQLite JDBC runtime dependencies
 ├── data/
-│   ├── site-data.json       all content the server reads (287 objects, 18 news, 13 exhibitions, …)
-│   ├── runtime/             feedback.json, bookings.json (written by the server)
+│   ├── site-data.json       seed/static content (collections are imported into SQLite)
+│   ├── runtime/             generated palace-museum.sqlite3 (never committed)
 │   └── raw/ …               scraped source data used to build site-data.json
 ├── tools/                   optional Python data pipeline (scraper + builder), not needed to run the site
 └── docs/
@@ -112,7 +113,13 @@ python tools/build_db.py                # normalise, compute colours, write data
 python tools/fetch_article_images.py    # images used inside news / exhibition articles
 ```
 
-## 6. Credits
+## 6. SQLite data layer
+
+The first start automatically creates the runtime database and tables, imports every collection object from `data/site-data.json`, and—once only—imports existing `data/runtime/bookings.json` and `feedback.json` files when present. Repeated starts add missing seed IDs without replacing user data. Booking quota checks and inserts run in one immediate SQLite transaction.
+
+The schema, indexes and compact ERD are documented in [`docs/DATABASE.md`](docs/DATABASE.md). To reset local demo data, stop the server and remove the ignored SQLite runtime files from `data/runtime/`; the next start recreates them from the retained JSON seed.
+
+## 7. Credits
 
 - Content and images: The Palace Museum, <https://intl.dpm.org.cn>, used for classroom demonstration; each object page links to its source. Portraits of real people were not copied.
 - Fonts: Poppins and Crimson Text, SIL Open Font License 1.1. No third-party JavaScript, CSS or Java libraries.
@@ -126,10 +133,10 @@ python tools/fetch_article_images.py    # images used inside news / exhibition a
 **文件夹说明：**
 - `src/`：Java 后端源码，按 controller（网址映射）/ service（业务规则）/ repo（数据读写）分层，只用 JDK 自带的 HttpServer，没有第三方库。
 - `templates/`、`static/`：页面模板、样式、前端脚本和从原站下载的图片。
-- `data/site-data.json`：网站读取的全部内容；`data/runtime/` 存反馈和门票预约。
+- `data/site-data.json`：保留的种子及静态内容；首次启动会自动把藏品导入 `data/runtime/palace-museum.sqlite3`。SQLite 同时保存反馈、预约与票务余量，运行时数据库不会提交到 Git。
 - `docs/`：报告 `REPORT.md`、功能清单 `FEATURES.md`、演示脚本 `DEMO.md`、AI 使用报告 `AI_USAGE.md`。演示幻灯片另外分享。
 - `tools/`：可选的 Python 爬虫和数据整理脚本，运行网站不需要。
 
-**改了 Java 代码之后：** Windows 运行 `build.bat test`，Mac / Linux 运行 `sh build.sh test`，会重新生成 `dpm-replica.jar` 并跑 16 项接口测试。
+**改了 Java 代码之后：** Windows 运行 `build.bat test`，Mac / Linux 运行 `sh build.sh test`，会重新生成 `dpm-replica.jar`，运行原有 16 项接口测试及 SQLite 初始化、迁移、持久化、数据完整性和库存事务测试。
 
 **后台：** <http://127.0.0.1:8000/admin.html>，口令 `iems5731`，可以看到提交的反馈和预约。

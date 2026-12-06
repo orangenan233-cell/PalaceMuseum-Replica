@@ -2,7 +2,7 @@ package com.iems5731.palace.service;
 
 import com.iems5731.palace.http.HttpError;
 import com.iems5731.palace.repo.ContentRepository;
-import com.iems5731.palace.repo.JsonFileStore;
+import com.iems5731.palace.repo.SqliteDatabase;
 
 import java.io.IOException;
 import java.security.SecureRandom;
@@ -33,14 +33,13 @@ public class TicketService {
     public static final int WINDOW_DAYS = 7;
     private static final List<String> KINDS = List.of("adult", "concession", "child");
 
-    private final JsonFileStore store;
+    private final SqliteDatabase database;
     private final CaptchaService captcha;
     private final Set<String> openDays = new HashSet<>(), closedDays = new HashSet<>();
     private final SecureRandom rnd = new SecureRandom();
-    private final Object bookingLock = new Object();
 
-    public TicketService(ContentRepository repo, JsonFileStore store, CaptchaService captcha) {
-        this.store = store;
+    public TicketService(ContentRepository repo, SqliteDatabase database, CaptchaService captcha) {
+        this.database = database;
         this.captcha = captcha;
         for (Map<String, Object> c : repo.list("calendar")) {
             ("open".equals(c.get("kind")) ? openDays : closedDays).add(str(c, "day"));
@@ -62,11 +61,7 @@ public class TicketService {
     }
 
     private int sold(LocalDate d) {
-        int n = 0;
-        for (Map<String, Object> b : store.all()) {
-            if (d.toString().equals(b.get("visit_date")) && "paid".equals(b.get("status"))) n += ((Number) b.get("quantity")).intValue();
-        }
-        return n;
+        return database.sold(d.toString());
     }
 
     public Map<String, Object> availability() {
@@ -125,55 +120,37 @@ public class TicketService {
         if (!captcha.verify(captchaToken, str(body, "captcha"))) errors.put("captcha", "The verification code is incorrect or has expired.");
         if (!errors.isEmpty()) throw new HttpError(422, "Please check the form.", errors);
 
-        synchronized (bookingLock) {   // quota check and insert are one atomic step
-            if (sold(d) + clean.size() > DAILY_QUOTA) throw new HttpError(409, "Tickets for this day are sold out.");
-            for (Map<String, Object> b : store.all()) {
-                if (!d.toString().equals(b.get("visit_date")) || !"paid".equals(b.get("status"))) continue;
-                for (Map<String, Object> v : (List<Map<String, Object>>) b.get("visitors")) {
-                    if (passports.contains(v.get("passport"))) throw new HttpError(409, "One of these visitors already has a ticket for this day.");
-                }
-            }
-            int total = 0;
-            for (Map<String, Object> v : clean) {
-                int p = price(d, (String) v.get("type"));
-                v.put("price", p);
-                total += p;
-            }
-            String code = "PM" + d.format(DateTimeFormatter.ofPattern("MMdd")) + String.format("%06X", rnd.nextInt(0x1000000));
-            Map<String, Object> b = new LinkedHashMap<>();
-            b.put("code", code);
-            b.put("visit_date", d.toString());
-            b.put("quantity", clean.size());
-            b.put("email", email);
-            b.put("total", total);
-            b.put("status", "paid");
-            b.put("created_at", LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString());
-            b.put("visitors", clean);
-            store.add(b);
-            return publicView(b);
+        int total = 0;
+        for (Map<String, Object> v : clean) {
+            int p = price(d, (String) v.get("type"));
+            v.put("price", p);
+            total += p;
         }
+        String code = "PM" + d.format(DateTimeFormatter.ofPattern("MMdd")) + String.format("%06X", rnd.nextInt(0x1000000));
+        Map<String, Object> b = new LinkedHashMap<>();
+        b.put("code", code); b.put("visit_date", d.toString()); b.put("quantity", clean.size()); b.put("email", email);
+        b.put("total", total); b.put("status", "paid"); b.put("created_at", LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString()); b.put("visitors", clean);
+        try { database.createBooking(b, DAILY_QUOTA); }
+        catch (SqliteDatabase.Conflict conflict) { throw new HttpError(409, conflict.getMessage()); }
+        return publicView(b);
     }
 
     private Map<String, Object> find(String code, String email) {
-        for (Map<String, Object> b : store.all()) {
-            if (code.equalsIgnoreCase(str(b, "code")) && email.trim().equalsIgnoreCase(str(b, "email"))) return b;
-        }
+        Map<String, Object> b = database.findBooking(code, email);
+        if (b != null) return b;
         throw new HttpError(404, "No booking found for this code and email.");
     }
 
     public Map<String, Object> lookup(String code, String email) { return publicView(find(code, email)); }
 
     public Map<String, Object> cancel(String code, String email) throws IOException {
-        synchronized (bookingLock) {
-            Map<String, Object> b = find(code, email);
-            if (!"paid".equals(b.get("status"))) throw new HttpError(409, "This booking has already been cancelled.");
-            if (!LocalDate.parse(str(b, "visit_date")).isAfter(LocalDate.now())) {
-                throw new HttpError(409, "Bookings can only be cancelled before the day of the visit.");
-            }
-            b.put("status", "cancelled");
-            store.save();
-            return Map.of("ok", true, "code", b.get("code"), "status", "cancelled");
+        Map<String, Object> b = find(code, email);
+        if (!"paid".equals(b.get("status"))) throw new HttpError(409, "This booking has already been cancelled.");
+        if (!LocalDate.parse(str(b, "visit_date")).isAfter(LocalDate.now())) {
+            throw new HttpError(409, "Bookings can only be cancelled before the day of the visit.");
         }
+        if (!database.cancelBooking(code, email)) throw new HttpError(409, "This booking has already been cancelled.");
+        return Map.of("ok", true, "code", b.get("code"), "status", "cancelled");
     }
 
     /** Copy of a booking with passport numbers masked (AB****89). */
@@ -191,5 +168,5 @@ public class TicketService {
         return m;
     }
 
-    public List<Map<String, Object>> all() { return store.all(); }
+    public List<Map<String, Object>> all() { return database.allBookings(); }
 }
