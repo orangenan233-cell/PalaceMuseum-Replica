@@ -21,9 +21,9 @@ Check in a terminal: `java -version`.
 The browser opens automatically at <http://127.0.0.1:8000>. If port 8000 is busy, the server moves to 8001, 8002, … and prints the address it used.
 To stop: close the window (or press `Ctrl + C`).
 
-Same thing by hand: `java -jar dpm-replica.jar` (options: `--port 9000`, `--open`).
+On a fresh clone, the start script builds `dpm-replica.jar` from source automatically. The generated JAR is not stored in Git. After it has been built, the equivalent manual command is `java -jar dpm-replica.jar` (options: `--port 9000`, `--open`).
 
-- Nothing else to install: no Maven, no database server, no Internet connection needed (only the videos on the Explore page stream from the original site).
+- Nothing else to install: no Maven or database server. Most content works offline; the Home hero and Explore videos stream from the original site and therefore need an Internet connection.
 - Feedback and ticket bookings are saved in `data/runtime/` and survive restarts.
 - Admin view: <http://127.0.0.1:8000/admin.html>, token `iems5731`.
 - macOS may block the `.command` file the first time: right-click it → **Open** → **Open**.
@@ -33,7 +33,7 @@ Same thing by hand: `java -jar dpm-replica.jar` (options: `--port 9000`, `--open
 ```
 PalaceMuseum-Replica/
 ├── START-Windows.bat · START-Mac.command · start.sh     start the site
-├── dpm-replica.jar          the compiled server (built from src/)
+├── dpm-replica.jar          generated server build (created locally; ignored by Git)
 ├── build.bat · build.sh     rebuild the jar after editing Java code; add "test" to run the tests
 ├── src/com/iems5731/palace/ Java source (about 1,800 lines, no third-party libraries)
 │   ├── App.java             entry point: wiring, HTTP server, error handling, port fallback
@@ -76,6 +76,7 @@ PalaceMuseum-Replica/
 | 11 | Gallery / period hall detail | `/galleries/details/<id>.html`, `/hallsinfo/<id>.html` |
 | 12 | Period halls list | `/article/halls/list.html` |
 | 13 | About | `/about_us.html` |
+| 13a | About departments / academic organizations / ICOM-ITC | `/about_us/departments.html`, `/about_us/academic.html`, `/about_us/icom.html` |
 | 14 | Site map | `/sitemap.html` |
 | 15 | Privacy / Contact / Image services | `/detail/326.html`, `/detail/304.html`, `/detail/327.html` |
 | 16 | Search results | `/search.html?q=` |
@@ -120,7 +121,7 @@ python tools/fetch_article_images.py    # images used inside news / exhibition a
 
 ## 中文说明
 
-**运行：** 先安装 JDK 17 或更高版本（<https://adoptium.net/temurin/releases/>，选自己的系统下载安装包）。然后：Windows 双击 `START-Windows.bat`，Mac 双击 `START-Mac.command`（第一次如被拦截：右键 → 打开 → 打开），浏览器会自动打开网站。8000 端口被占用时会自动换成 8001、8002…，以窗口里打印的地址为准。关闭窗口即停止。
+**运行：** 先安装 JDK 17 或更高版本（<https://adoptium.net/temurin/releases/>，选自己的系统下载安装包）。然后：Windows 双击 `START-Windows.bat`，Mac 双击 `START-Mac.command`（第一次如被拦截：右键 → 打开 → 打开），浏览器会自动打开网站。首次运行如果本地没有 `dpm-replica.jar`，脚本会自动从源码构建；该生成文件不会提交到 Git。8000 端口被占用时会自动换成 8001、8002…，以窗口里打印的地址为准。关闭窗口即停止。
 
 **文件夹说明：**
 - `src/`：Java 后端源码，按 controller（网址映射）/ service（业务规则）/ repo（数据读写）分层，只用 JDK 自带的 HttpServer，没有第三方库。

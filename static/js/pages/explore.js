@@ -3,8 +3,8 @@
 (function () {
   var P = window.PM, $ = P.$, $$ = P.$$, esc = P.esc;
 
-  /* FIX v2: hovering a highlight only zooms the picture in place (see css/fixes.css);
-     it must not pull the hovered card to the centre. The arrows change the active card. */
+  /* Highlight cards follow the original hover interaction: pointing at or focusing
+     a side card makes it the active centre card; arrows remain available as well. */
   function coverflow(root) {
     var items = $$('.cf-item', root), n = items.length, cur = Math.floor(n / 2);
 
@@ -32,6 +32,10 @@
 
     $('.prev', root).addEventListener('click', function () { go(cur - 1); });
     $('.next', root).addEventListener('click', function () { go(cur + 1); });
+    items.forEach(function (el, i) {
+      el.addEventListener('mouseenter', function () { if (i !== cur) go(i); });
+      el.addEventListener('focus', function () { if (i !== cur) go(i); });
+    });
     window.addEventListener('resize', layout);
     layout();
   }

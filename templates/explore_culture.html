@@ -21,13 +21,13 @@
 <!--#include footer-->
 <script>
 (function () {
-  var P = window.PM, $ = P.$, esc = P.esc;
+  var P = window.PM, $ = P.$, $$ = P.$$, esc = P.esc;
   document.addEventListener('DOMContentLoaded', function () {
     P.api('/api/site').then(function (s) {
       $('#cultureGrid').innerHTML = s.videos.map(function (v, i) {
         return '<a class="media-card" data-i="' + i + '" href="javascript:;"><div class="pic"><img src="' + esc(v.poster) + '" alt=""></div><div class="t">' + esc(v.title) + '</div><div class="s">Play film</div></a>';
       }).join('');
-      $$P.('.media-card').forEach(function (el) {
+      $$('.media-card').forEach(function (el) {
         el.addEventListener('click', function (e) {
           e.preventDefault();
           var v = s.videos[+el.dataset.i];

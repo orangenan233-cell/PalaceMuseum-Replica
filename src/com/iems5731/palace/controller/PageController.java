@@ -18,7 +18,7 @@ public class PageController {
             {"/explore\\.html", "explore.html", "explore"},
             // FIX: implement the two original destinations used by the Explore More links.
             {"/explore/build_maps\\.html", "explore_build_maps.html", "explore"},
-            {"/explore/culture", "explore_culture.html", "explore"},
+            {"/explore/culture(?:\\.html)?", "explore_culture.html", "explore"},
             {"/collection_list\\.html", "collection_list.html", "collection"},
             {"/exhibition/whats_on\\.html", "whats_on.html", "whatson"},
             {"/exhibition/list\\.html", "exhibition_list.html", "whatson"},
@@ -30,6 +30,9 @@ public class PageController {
             {"/hallsinfo/\\d+\\.html", "hall_detail.html", "whatson"},
             {"/article/halls/list\\.html", "halls.html", "whatson"},
             {"/about_us\\.html", "about_us.html", "about"},
+            {"/about_us/departments\\.html", "about_departments.html", "about"},
+            {"/about_us/academic\\.html", "about_academic.html", "about"},
+            {"/about_us/(icom\\.html|101\\.html)", "about_icom.html", "about"},
             // FIX: preserve the original search-result URL used by the Palace Museum site.
             {"/searchs/keywords\\.html", "search.html", ""},
             {"/search\\.html", "search.html", ""},

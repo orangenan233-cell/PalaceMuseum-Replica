@@ -8,5 +8,9 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+if not exist dpm-replica.jar (
+  echo dpm-replica.jar not found; building it from source...
+  call build.bat || exit /b 1
+)
 java -jar dpm-replica.jar --open
 pause
