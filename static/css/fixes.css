@@ -125,8 +125,6 @@
 
 /* A hovered building highlight becomes active via explore.js; retain the subtle
    photograph zoom while the card moves into the centre position. */
-.coverflow .cf-item img { transition: transform .5s ease; }
-.coverflow .cf-item:hover img { transform: scale(1.06); }
 
 .architecture4 .culture-head {
   display: flex;
