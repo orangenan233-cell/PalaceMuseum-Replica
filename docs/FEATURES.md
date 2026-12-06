@@ -9,7 +9,7 @@ Legend: **[S]** server-side logic (Java) · **[C]** client-side logic (JavaScrip
 | 1 | Sticky header that shrinks on scroll, red top border, current section highlighted with underline | Scroll any page; open Collection — "COLLECTION" turns red | C |
 | 2 | Hover drop-down sub-menus (Visit, Explore, What's On) | Hover "VISIT" | UI |
 | 3 | Full-screen menu overlay (hamburger) with all sections; Esc closes | Click ☰ at top right | C |
-| 4 | Global search pop-down; "/" keyboard shortcut; popular keywords | Click the magnifier or press "/" | C |
+| 4 | Header search that expands from the magnifier as an overlay; submitting it empty opens the original "Please enter keywords" dialog with Confirm; a real keyword opens the results page | Click the magnifier; click search with an empty box | C |
 | 5 | Site-wide search results page (collection + news + exhibitions), keyword highlighting, tabs, pagination, URL state | Search "Qing" or "玉" (jade) | S + C |
 | 6 | Language switch English / 简体中文 for all interface text, remembered in localStorage; other languages shown as not replicated | EN ▾ → 简体中文 | C |
 | 7 | Accessibility toolbar (wheelchair icon): text size ±, high contrast, greyscale, large cursor, highlight links, read selected text aloud (Web Speech API), reset; settings persist | Click the accessibility icon | C |
@@ -69,9 +69,9 @@ Legend: **[S]** server-side logic (Java) · **[C]** client-side logic (JavaScrip
 
 | # | Feature | How to demo | Type |
 |---|---|---|---|
-| 39 | 3-D coverflow carousel of building highlights (autoplay, click side card to bring forward) | Explore → Highlights | C |
+| 39 | 3-D coverflow carousel of building highlights (arrow navigation; hovering zooms the photograph in place without moving the card) | Explore → Highlights | C |
 | 40 | Centred "peek" carousel of craft videos; click the centred card to play the video in a dialog | Explore → Culture | C |
-| 41 | Topic banner slider | Bottom banner | C |
+| 41 | Topic banner slider with round dot indicators (white idle, red active) | Bottom banner | C |
 
 ## G. What's On, exhibitions, news, about
 
@@ -79,9 +79,9 @@ Legend: **[S]** server-side logic (Java) · **[C]** client-side logic (JavaScrip
 |---|---|---|---|
 | 42 | What's On hub: latest 4 news, current-exhibition carousel, period halls mosaic, galleries grid — all from the API | What's On | S + C |
 | 43 | Exhibitions: featured slider; Current / Previous tabs (status computed from end dates); pagination; URL `?type=2` | What's On → Exhibitions | S + C |
-| 44 | Exhibition detail with Related Exhibitions (closest dates) / Galleries tabs | Open an exhibition | S + C |
+| 44 | Exhibition detail with Related Exhibitions (closest dates) / Galleries tabs; Related Exhibitions is selected by default and the active tab is red with a red underline | Open an exhibition | S + C |
 | 45 | News list with pagination (6 per page) and history support | News | S + C |
-| 46 | News detail with sanitised article body, Galleries sidebar, previous/next article | Open a news item | S + C |
+| 46 | News detail with sanitised article body and Galleries sidebar | Open a news item | S + C |
 | 47 | Gallery and period-hall pages with "others" cards | Galleries → The Ceramics Gallery | S + C |
 | 48 | About: administration tab list (click or ↑/↓ keys) switches the biography panel | About | C |
 

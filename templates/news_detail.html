@@ -24,12 +24,10 @@
   document.addEventListener('DOMContentLoaded', function () {
     P.api('/api/news/' + P.idFromPath()).then(function (n) {
       document.title = n.title + '_The Palace Museum';
-      var pn = '<div class="pn">' +
-        (n.prev ? '<a href="/news/detail/' + n.prev.id + '.html"><b>' + P.t('common.prev', 'Previous') + ':</b>' + esc(n.prev.title) + '</a>' : '<span><b>' + P.t('common.prev', 'Previous') + ':</b>' + P.t('common.none', 'None') + '</span>') +
-        (n.next ? '<a href="/news/detail/' + n.next.id + '.html" style="text-align:right"><b>' + P.t('common.next', 'Next') + ':</b>' + esc(n.next.title) + '</a>' : '<span><b>' + P.t('common.next', 'Next') + ':</b>' + P.t('common.none', 'None') + '</span>') + '</div>';
+      /* FIX v2: the "Previous / Next" article block was removed from the news detail page. */
       /* body HTML was sanitised when it was imported (tools/fetch_site.py keeps only safe tags) */
       $('#art').innerHTML = '<div class="tit">' + esc(n.title) + '</div><div class="date">' + esc(n.date) + '</div>' +
-        '<div class="article">' + (n.body ? P.cleanHtml(n.body) : '<p>' + esc(n.summary) + '</p>') + '</div>' + pn;
+        '<div class="article">' + (n.body ? P.cleanHtml(n.body) : '<p>' + esc(n.summary) + '</p>') + '</div>';
       P.lazy($('#art'));
     }).catch(function (e) { $('#art').innerHTML = '<div class="empty-data">' + esc(e.message) + '</div>'; });
     P.api('/api/site').then(function (s) {

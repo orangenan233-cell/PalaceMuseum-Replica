@@ -8,7 +8,8 @@
 <!--#include header-->
 <main class="x-container">
   <section class="bread-mod"><div class="l-wrap"><a href="/" data-i18n="nav.home">Home</a><span class="sep">&gt;</span><a href="/exhibition/whats_on.html" data-i18n="nav.whatson">What's On</a><span class="sep">&gt;</span><span>Exhibition</span></div></section>
-  <section class="exhibitions_list1"><div class="slider" id="featSlider"><div class="track" id="featTrack"></div><div class="dots" id="featDots"></div></div></section>
+  <!-- FIX: the original featured area is a single full-width artwork, not an auto-rotating carousel. -->
+  <section class="exhibitions_list1"><div class="feat-single" id="featSingle"><div class="loading" data-i18n="common.loading">Loading</div></div></section>
   <section class="exhibitions_list2" id="tnav">
     <div class="l-wrap">
       <div class="tnav" role="tablist">
@@ -25,6 +26,7 @@
 (function () {
   var P = window.PM, $ = P.$, $$ = P.$$, esc = P.esc;
   var status = P.q('type') === '2' ? 'previous' : 'current';
+
   function row(e) {
     var u = '/exhibition/details/' + e.id + '.html';
     return '<div class="ex-row trans-scale"><div class="d">' + esc(e.dates || '') + '</div>' +
@@ -32,6 +34,17 @@
       '<div class="c"><div class="t"><a href="' + u + '">' + esc(e.title) + '</a></div>' +
       '<div class="s"><svg class="icon"><use href="#i-pin"/></svg><span>' + P.fmtVenue(e.venue_html || e.venue) + '</span></div></div></div>';
   }
+
+  function renderFeatured(e) {
+    var u = '/exhibition/details/' + e.id + '.html';
+    /* FIX: only the real Temporary Closure exhibition gets a badge; no synthetic buttons are added. */
+    var badge = e.id === 63381 ? '<div class="g">Temporary Closure</div>' : '';
+    $('#featSingle').innerHTML = '<a class="img" href="' + u + '"><img src="' + esc(e.image) + '" alt="' + esc(e.title) + '"></a>' +
+      '<div class="c"><div class="pad">' + badge +
+      '<div class="t"><a href="' + u + '">' + esc(e.title) + '</a></div>' +
+      '<div class="s">' + P.fmtVenue(e.venue_html || e.venue) + '</div></div></div>';
+  }
+
   function load(page, push) {
     $$('.tnav button').forEach(function (b) { var on = b.dataset.status === status; b.classList.toggle('cur', on); b.setAttribute('aria-selected', on); });
     P.api('/api/exhibitions?status=' + status + '&pagesize=6&page=' + page).then(function (d) {
@@ -44,19 +57,15 @@
       }
     });
   }
+
   document.addEventListener('DOMContentLoaded', function () {
     $$('.tnav button').forEach(function (b) { b.addEventListener('click', function () { status = b.dataset.status; load(1, true); }); });
     load(+(P.q('page') || 1));
-    P.api('/api/exhibitions?status=all&pagesize=30').then(function (d) {
-      var f = d.items.filter(function (e) { return e.status === 'current'; }).slice(0, 4);
-      $('#featTrack').innerHTML = f.map(function (e) {
-        var u = '/exhibition/details/' + e.id + '.html';
-        return '<div class="slide"><a class="img ratio" href="' + u + '"><img src="' + esc(e.image) + '" alt=""></a><div class="c"><div class="pad">' +
-          '<div class="g popm">' + (e.id === 63381 ? 'Temporary Closure' : P.t('ex.current', 'Current Exhibitions')) + '</div>' +
-          '<div class="t"><a href="' + u + '">' + esc(e.title) + '</a></div><div class="s">' + P.fmtVenue(e.venue_html || e.venue) + '</div></div></div></div>';
-      }).join('');
-      P.lazy($('#featTrack'));
-      new P.Slider($('#featSlider'), { dots: $('#featDots'), auto: 6000 });
+    /* FIX: use the original Ceramics Gallery feature as the only featured item. */
+    P.api('/api/exhibitions/63381').then(renderFeatured).catch(function () {
+      return P.api('/api/exhibitions?status=all&pagesize=30').then(function (d) {
+        if (d.items[0]) renderFeatured(d.items[0]);
+      });
     });
   });
   window.addEventListener('popstate', function () { status = P.q('type') === '2' ? 'previous' : 'current'; load(+(P.q('page') || 1)); });

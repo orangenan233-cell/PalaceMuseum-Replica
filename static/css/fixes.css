@@ -1,0 +1,342 @@
+/* FIX: scoped overrides for the requested fidelity corrections.
+   Kept in a separate file so the original main.css remains easy to compare.
+   Second-round corrections are marked "FIX v2". */
+
+/* 1. Header search: the field expands leftwards from the magnifier as an overlay,
+   exactly like the original site, so the navigation never reflows or wraps. */
+.x-header .search-mod { position: relative; display: flex; align-items: center; height: 40px; }
+.x-header .hdr-search {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  width: 0;
+  height: 36px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  background: #fff;
+  border-bottom: 1px solid #777;
+  transition: width .28s ease, opacity .2s ease;
+  z-index: 3;
+}
+.x-header.search-open .hdr-search {
+  width: 240px;
+  opacity: 1;
+  pointer-events: auto;
+}
+/* the field overlays the right end of the menu, so the menu fades out while searching */
+.x-header .nav-mod { transition: opacity .2s ease; }
+.x-header.search-open .nav-mod { opacity: 0; visibility: hidden; }
+.x-header.search-open .search-tap { visibility: hidden; }   /* keeps its 30px slot so the tools do not jump */
+.x-header .hdr-search input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  font-size: 15px;
+  background: #fff;
+}
+.x-header .hdr-search button {
+  width: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.x-header .hdr-search svg { width: 18px; height: 18px; stroke-width: 2.4; }
+
+/* FIX v3: the original "Please enter keywords" dialog (shown instead of submitting
+   the header search with an empty keyword). Layout mirrors the original #myalert box. */
+.kw-alert {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.28);
+}
+.kw-alert.show { display: flex; }
+.kw-alert-box {
+  position: relative;
+  width: min(360px, calc(100vw - 40px));
+  padding: 46px 36px 34px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0,0,0,.22);
+}
+.kw-alert-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c6c6c6;
+  transition: color .2s;
+}
+.kw-alert-close svg { width: 26px; height: 26px; stroke-width: 1.2; }
+.kw-alert-close:hover { color: #888; }
+.kw-alert-text { font-size: 22px; line-height: 1.4; color: #333; }
+.kw-alert-ok {
+  min-width: 110px;
+  height: 38px;
+  margin-top: 26px;
+  padding: 0 20px;
+  border: 1px solid #bbb;
+  background: #fff;
+  color: #555;
+  font-size: 16px;
+  transition: border-color .25s, color .25s;
+}
+.kw-alert-ok:hover { border-color: var(--red); color: var(--red); }
+
+/* FIX: transition the underline bottom together with the shrinking header to stop the visible jitter. */
+.x-header .nav-lv1-link::after { transition: width .3s, bottom .3s; }
+
+/* Home hero: both the original video and picture slide fill the same stage. */
+.home1 .slide video,
+.home1 .slide picture,
+.home1 .slide picture img,
+.home1 .hero-picture-slide > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.home1 .slide video,
+.home1 .slide picture img { object-fit: cover; }
+.home1 .hero-hit { position: absolute; inset: 0; z-index: 2; }
+
+/* FIX v2: the topic banner uses the original small round dots (white idle, red active);
+   the thin line indicators stay on the home hero only. */
+.architecture5 .dots { bottom: 40px; gap: 0; }
+.architecture5 .dots button { width: 8px; height: 8px; margin: 0 5px; }
+.architecture5 .dots button::before {
+  top: 0;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+.architecture5 .dots button.on::before,
+.architecture5 .dots button.slick-active::before { background: var(--red); }
+
+/* A hovered building highlight becomes active via explore.js; retain the subtle
+   photograph zoom while the card moves into the centre position. */
+.coverflow .cf-item img { transition: transform .5s ease; }
+.coverflow .cf-item:hover img { transform: scale(1.06); }
+
+.architecture4 .culture-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 52px;
+  padding: 0 var(--gutter);
+}
+.architecture4 .culture-head .h { margin: 0; padding: 0; }
+
+/* 2. Small Explore destination pages used by the corrected More links. */
+.explore-subpage { padding: 60px 0 100px; }
+.explore-subpage .subpage-title {
+  font-family: var(--ff-serif);
+  font-size: 46px;
+  margin-bottom: 18px;
+}
+.explore-subpage .subpage-intro { max-width: 820px; color: #666; line-height: 1.8; margin-bottom: 42px; }
+.explore-subpage .media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+.explore-subpage .media-card { display: block; }
+.explore-subpage .media-card .pic { aspect-ratio: 4 / 3; background: #e9e5dc; overflow: hidden; }
+.explore-subpage .media-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+.explore-subpage .media-card:hover img { transform: scale(1.03); }
+.explore-subpage .media-card .t { margin-top: 16px; font-family: var(--ff-serif); font-size: 22px; line-height: 1.35; }
+.explore-subpage .media-card .s { margin-top: 8px; color: #777; font-size: 14px; }
+
+/* About destination pages. The shared banner and breadcrumb remain consistent
+   with the parent About page; only the page-specific content is scoped here. */
+.about-subpage { padding: 60px 0 100px; }
+.about-subpage-title { margin-bottom: 34px; font-size: 46px; line-height: 1.2; }
+.about-name-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #ddd;
+}
+.about-name-grid > div {
+  padding: 22px 26px;
+  border-bottom: 1px solid #ddd;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.about-name-grid > div:nth-child(odd) { border-right: 1px solid #ddd; }
+.about-feature-card {
+  margin-bottom: 48px;
+  padding: 36px 42px;
+  background: #f4f1eb;
+}
+.about-feature-card h2 { margin-bottom: 16px; font-size: 32px; }
+.about-feature-card p,
+.icom-section p { max-width: 940px; color: #555; font-size: 16px; line-height: 1.9; }
+.icom-sections { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 64px; border: 1px solid #ddd; }
+.icom-sections a { padding: 18px 20px; border-right: 1px solid #ddd; text-align: center; }
+.icom-sections a:last-child { border-right: 0; }
+.icom-sections a:hover { color: var(--red); }
+.icom-section { padding: 50px 0; border-top: 1px solid #ddd; scroll-margin-top: 100px; }
+.icom-section h2 { margin-bottom: 26px; font-family: var(--ff-serif); font-size: 34px; }
+.icom-section h2 span { margin-right: 12px; color: var(--red); font-size: 20px; }
+.icom-section p + p { margin-top: 16px; }
+.icom-question-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.icom-question-grid > div { padding: 28px 30px; background: #f4f1eb; }
+.icom-question-grid h3 { margin-bottom: 12px; font-size: 20px; }
+.icom-feature-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 30px; background: #ddd; border: 1px solid #ddd; }
+.icom-feature-list > div { display: flex; flex-direction: column; gap: 9px; padding: 26px 30px; background: #fff; }
+.icom-feature-list span { color: #666; line-height: 1.7; }
+.icom-contact a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 4. Original exhibition page has one full-width featured artwork with a text card overlaid. */
+.exhibitions_list1 { height: 600px; }
+.exhibitions_list1 .feat-single { position: relative; height: 600px; overflow: hidden; background: #ddd; }
+.exhibitions_list1 .feat-single > .img { display: block; width: 100%; height: 100%; }
+.exhibitions_list1 .feat-single > .img img { width: 100%; height: 100%; object-fit: cover; }
+.exhibitions_list1 .feat-single .c {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 7% 98px;
+  z-index: 2;
+}
+/* FIX v2: the featured text panel is the original black translucent card, so the
+   "Temporary Closure" badge, title and venue read as one card over the artwork. */
+.exhibitions_list1 .feat-single .pad {
+  width: min(620px, 48%);
+  padding: 38px 44px 30px;
+  background: rgba(0,0,0,.5);
+  color: #fff;
+}
+.exhibitions_list1 .feat-single .g {
+  display: inline-block;
+  margin-bottom: 22px;
+  padding: 4px 12px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.exhibitions_list1 .feat-single .t { font-family: var(--ff-serif); font-size: 42px; line-height: 1.2; color: #fff; }
+.exhibitions_list1 .feat-single .s { margin-top: 22px; color: rgba(255,255,255,.9); font-size: 16px; }
+
+/* FIX v2: collection detail has no "Source: …" line any more, so the feedback
+   button alone sits at the right end of the meta line. */
+.collection_detail2 .meta-line { justify-content: flex-end; }
+
+/* 5. Separate detail-page layout for galleries, halls and exhibitions. */
+.detail-page { padding: 64px 0 86px; }
+.detail-page .detail-title {
+  font-family: var(--ff-serif);
+  font-size: 42px;
+  line-height: 1.25;
+  text-align: left;
+  margin-bottom: 38px;
+}
+.detail-page .detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 68px;
+  align-items: start;
+}
+.detail-page .detail-main { min-width: 0; }
+.detail-page .detail-main > .main-image { width: min(620px, 100%); margin: 0 0 34px; }
+.detail-page .detail-main > .main-image img { width: 100%; height: auto; display: block; }
+.detail-page .detail-meta-line { color: #555; line-height: 1.8; margin-bottom: 18px; }
+.detail-page .detail-body { line-height: 2; color: #222; }
+.detail-page .detail-body p { margin-bottom: 16px; }
+.detail-page .detail-body img { max-width: 100%; height: auto; margin: 20px auto; display: block; }
+.detail-page .detail-body.clipped { max-height: 330px; overflow: hidden; position: relative; }
+.detail-page .detail-body.clipped::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0; height: 90px;
+  background: linear-gradient(transparent, #fff);
+}
+.detail-page .detail-show-all {
+  margin-top: 18px;
+  padding: 7px 16px;
+  border: 1px solid #bbb;
+  border-radius: 20px;
+  color: #666;
+  font-size: 14px;
+}
+.detail-page .detail-side-card { background: #f1f0ee; padding: 34px 30px; }
+.detail-page .detail-side-card dl + dl { margin-top: 24px; }
+.detail-page .detail-side-card dt { font-weight: 700; margin-bottom: 6px; }
+.detail-page .detail-side-card dd { color: #555; line-height: 1.7; }
+.detail-page .detail-side-card ul { list-style: disc; padding-left: 18px; color: #555; line-height: 1.8; }
+.detail-page .detail-tabs { margin-top: 72px; border-top: 1px solid #ddd; padding-top: 34px; }
+.detail-page .detail-tabs .tab-buttons { display: flex; gap: 40px; margin-bottom: 32px; }
+/* FIX v2: the active bottom tab is red with a red underline, as on the original
+   exhibition / gallery / period-hall detail pages (Related Exhibitions is first). */
+.detail-page .detail-tabs .tab-buttons button {
+  position: relative;
+  padding-bottom: 8px;
+  font-family: var(--ff-serif);
+  font-size: 30px;
+  color: #aaa;
+}
+.detail-page .detail-tabs .tab-buttons button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  width: 0;
+  height: 3px;
+  background: var(--red);
+  transition: width .2s;
+}
+.detail-page .detail-tabs .tab-buttons button.cur { color: var(--red); }
+.detail-page .detail-tabs .tab-buttons button.cur::after { width: 65%; }
+.detail-page .detail-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.detail-page .detail-cards .pic { aspect-ratio: 4 / 3; background: #e9e5dc; overflow: hidden; }
+.detail-page .detail-cards img { width: 100%; height: 100%; object-fit: cover; }
+.detail-page .detail-cards .t { margin-top: 14px; font-family: var(--ff-serif); font-size: 20px; line-height: 1.35; }
+.detail-page .detail-cards .d, .detail-page .detail-cards .s { margin-top: 8px; color: #777; font-size: 14px; }
+.detail-page .hide { display: none !important; }
+
+@media (max-width: 980px) {
+  .x-header.search-open .hdr-search { width: 190px; }
+  .explore-subpage .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail-page .detail-layout { grid-template-columns: 1fr; gap: 34px; }
+  .detail-page .detail-side-card { order: -1; }
+  .detail-page .detail-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exhibitions_list1 .feat-single .pad { width: 68%; }
+}
+@media (max-width: 640px) {
+  .x-header.search-open .nav-mod { display: none; }
+  .x-header.search-open .hdr-search { width: 165px; }
+  .explore-subpage .media-grid, .detail-page .detail-cards { grid-template-columns: 1fr; }
+  .exhibitions_list1, .exhibitions_list1 .feat-single { height: 430px; }
+  .exhibitions_list1 .feat-single .c { padding: 0 24px 54px; }
+  .exhibitions_list1 .feat-single .pad { width: 100%; padding: 24px 22px 18px; }
+  .exhibitions_list1 .feat-single .t { font-size: 28px; }
+  .kw-alert-box { padding: 40px 24px 28px; }
+  .kw-alert-text { font-size: 19px; }
+  .detail-page .detail-title { font-size: 30px; }
+  .about-subpage { padding: 40px 0 70px; }
+  .about-subpage-title { font-size: 34px; }
+  .about-name-grid,
+  .icom-question-grid,
+  .icom-feature-list { grid-template-columns: 1fr; }
+  .about-name-grid > div:nth-child(odd) { border-right: 0; }
+  .icom-sections { grid-template-columns: repeat(2, 1fr); }
+  .icom-sections a:nth-child(2) { border-right: 0; }
+  .icom-sections a:nth-child(-n+2) { border-bottom: 1px solid #ddd; }
+}

@@ -77,7 +77,9 @@ public class ApiTest {
     // ------------------------------------------------------------------ pages
     public void testPagesRender() throws Exception {
         for (String p : List.of("/", "/visit.html", "/explore.html", "/collection_list.html", "/exhibition/whats_on.html",
-                "/exhibition/list.html", "/news.html", "/about_us.html", "/search.html?q=jade", "/sitemap.html",
+                "/exhibition/list.html", "/news.html", "/about_us.html", "/about_us/departments.html",
+                "/about_us/academic.html", "/about_us/icom.html", "/explore/culture", "/explore/culture.html",
+                "/search.html?q=jade", "/sitemap.html",
                 "/tickets.html", "/detail/326.html")) {
             Res r = get(p);
             eq(200, r.status(), p);

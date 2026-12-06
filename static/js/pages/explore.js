@@ -3,13 +3,17 @@
 (function () {
   var P = window.PM, $ = P.$, $$ = P.$$, esc = P.esc;
 
+  /* Highlight cards follow the original hover interaction: pointing at or focusing
+     a side card makes it the active centre card; arrows remain available as well. */
   function coverflow(root) {
-    var items = $$('.cf-item', root), n = items.length, cur = Math.floor(n / 2), timer;
+    var items = $$('.cf-item', root), n = items.length, cur = Math.floor(n / 2);
+
     function layout() {
       var w = items[0].offsetWidth;
       items.forEach(function (el, i) {
         var d = i - cur;
-        if (d > n / 2) d -= n; if (d < -n / 2) d += n;          // shortest way round
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
         var a = Math.abs(d);
         var x = d * w * 0.22 + (d === 0 ? 0 : Math.sign(d) * w * 0.12);
         var s = d === 0 ? 1 : (a === 1 ? 0.95 : 0.9);
@@ -20,17 +24,20 @@
         el.classList.toggle('cur', d === 0);
       });
     }
-    function go(k) { cur = (k + n) % n; layout(); }
+
+    function go(k) {
+      cur = (k + n) % n;
+      layout();
+    }
+
+    $('.prev', root).addEventListener('click', function () { go(cur - 1); });
+    $('.next', root).addEventListener('click', function () { go(cur + 1); });
     items.forEach(function (el, i) {
-      el.addEventListener('click', function (e) { if (i !== cur) { e.preventDefault(); go(i); restart(); } });
+      el.addEventListener('mouseenter', function () { if (i !== cur) go(i); });
+      el.addEventListener('focus', function () { if (i !== cur) go(i); });
     });
-    $('.prev', root).addEventListener('click', function () { go(cur - 1); restart(); });
-    $('.next', root).addEventListener('click', function () { go(cur + 1); restart(); });
-    function restart() { clearInterval(timer); timer = setInterval(function () { if (!document.hidden) go(cur + 1); }, 4500); }
-    root.addEventListener('mouseenter', function () { clearInterval(timer); });
-    root.addEventListener('mouseleave', restart);
     window.addEventListener('resize', layout);
-    layout(); restart();
+    layout();
   }
 
   function culture(videos) {
@@ -67,7 +74,8 @@
   document.addEventListener('DOMContentLoaded', function () {
     coverflow($('#coverflow'));
     var ts = $('#topicSlider');
-    new P.Slider(ts, { prev: $('.prev', ts), next: $('.next', ts), auto: 6000 });
+    /* FIX: add the original dot controls and use its 5-second autoplay interval. */
+    new P.Slider(ts, { prev: $('.prev', ts), next: $('.next', ts), dots: $('#topicDots'), auto: 5000 });
     P.api('/api/site').then(function (s) { culture(s.videos); });
   });
 })();

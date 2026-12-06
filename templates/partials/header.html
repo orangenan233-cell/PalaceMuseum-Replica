@@ -40,38 +40,27 @@
       <nav class="nav-mod" aria-label="Main">
         <div class="nav-lv1">
           <div class="nav-lv1-item" data-nav="visit">
-            <a class="nav-lv1-link" href="/visit.html" data-i18n="nav.visit">Visit</a>
-            <div class="nav-lv2">
-              <a href="/visit.html" data-i18n="nav.hours">Open Hours</a>
-              <a href="/visit.html#visit4" data-i18n="nav.tickets">Tickets</a>
-              <a href="/visit.html#fft" data-i18n="nav.map">Service Map</a>
-              <a href="/visit.html#visit5" data-i18n="nav.trails">Visitor Trails</a>
-            </div>
-          </div>
+            <a class="nav-lv1-link" href="/visit.html" data-i18n="nav.visit">Visit</a></div>
           <div class="nav-lv1-item" data-nav="explore">
-            <a class="nav-lv1-link" href="/explore.html" data-i18n="nav.explore">Explore</a>
-            <div class="nav-lv2">
-              <a href="/explore.html#architecture2" data-i18n="nav.highlights">Highlights</a>
-              <a href="/explore.html#architecture4" data-i18n="nav.culture">Culture</a>
-            </div>
-          </div>
+            <a class="nav-lv1-link" href="/explore.html" data-i18n="nav.explore">Explore</a></div>
           <div class="nav-lv1-item" data-nav="collection">
             <a class="nav-lv1-link" href="/collection_list.html" data-i18n="nav.collection">Collection</a>
           </div>
           <div class="nav-lv1-item" data-nav="whatson">
-            <a class="nav-lv1-link" href="/exhibition/whats_on.html" data-i18n="nav.whatson">What’s On</a>
-            <div class="nav-lv2">
-              <a href="/news.html" data-i18n="nav.news">News</a>
-              <a href="/exhibition/list.html" data-i18n="nav.current">Current Exhibitions</a>
-              <a href="/exhibition/list.html?type=2" data-i18n="nav.previous">Previous Exhibitions</a>
-              <a href="/article/halls/list.html" data-i18n="nav.halls">Period Halls</a>
-              <a href="/exhibition/whats_on.html#whats_on4" data-i18n="nav.galleries">Galleries</a>
-            </div>
-          </div>
+            <a class="nav-lv1-link" href="/exhibition/whats_on.html" data-i18n="nav.whatson">What’s On</a></div>
         </div>
       </nav>
       <div class="tools">
-        <button type="button" class="search-tap" id="searchTap" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+        <!-- FIX v3: the original search field expands as an overlay from the magnifier, so the
+             navigation never reflows (no wrapped "WHAT'S ON"). -->
+        <div class="search-mod">
+          <button type="button" class="search-tap" id="searchTap" aria-label="Search" aria-expanded="false"><svg class="icon"><use href="#i-search"/></svg></button>
+          <form class="hdr-search" id="hdrSearch" action="/searchs/keywords.html" method="get" role="search">
+            <!-- the original header search field is blank - no placeholder text -->
+            <input type="search" name="keywords" autocomplete="off" aria-label="Search">
+            <button type="submit" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+          </form>
+        </div>
         <div class="wza"><img src="/Public/static/themes/image/wza.png" alt="Accessibility" title="Accessibility" id="wzaBtn" tabindex="0" role="button"></div>
         <div class="lang" id="lang">
           <button type="button" class="select-btn" aria-haspopup="listbox"><span id="langTxt">EN</span></button>
@@ -92,6 +81,15 @@
   </div>
 </header>
 
+<!-- FIX v3: the original "Please enter keywords" dialog, shown when the header search is submitted empty. -->
+<div class="kw-alert" id="kwAlert" aria-hidden="true">
+  <div class="kw-alert-box" role="dialog" aria-modal="true" aria-labelledby="kwAlertText">
+    <button type="button" class="kw-alert-close" data-close-kw aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="kw-alert-text" id="kwAlertText" data-i18n="search.enter">Please enter keywords</div>
+    <button type="button" class="kw-alert-ok" data-close-kw data-i18n="common.confirm">Confirm</button>
+  </div>
+</div>
+
 <div class="pop-menu" id="popMenu" aria-hidden="true">
   <button type="button" class="close" data-close-menu aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
   <img class="logo1" src="/Public/static/themes/image/logo1.png" alt="The Palace Museum">
@@ -107,21 +105,7 @@
       <a class="s" href="/exhibition/list.html?type=2" data-i18n="nav.previous">Previous Exhibitions</a><a class="s" href="/article/halls/list.html" data-i18n="nav.halls">Period Halls</a>
       <a class="s" href="/exhibition/whats_on.html#whats_on4" data-i18n="nav.galleries">Galleries</a></div>
     <div class="li"><a class="t" href="/about_us.html" data-i18n="nav.about">About</a>
-      <a class="s" href="/about_us.html#about_us3" data-i18n="nav.admin">Administration</a><a class="s" href="/about_us.html#about_us4" data-i18n="nav.departments">Departments</a>
-      <a class="s" href="/about_us.html#about_us4" data-i18n="nav.academic">Academic Organizations</a><a class="s" href="/about_us.html#about_us4">ICOM-ITC</a></div>
+      <a class="s" href="/about_us.html#about_us3" data-i18n="nav.admin">Administration</a><a class="s" href="/about_us/departments.html" data-i18n="nav.departments">Departments</a>
+      <a class="s" href="/about_us/academic.html" data-i18n="nav.academic">Academic Organizations</a><a class="s" href="/about_us/icom.html">ICOM-ITC</a></div>
   </div>
 </div>
-
-<div class="pop-search" id="popSearch" aria-hidden="true">
-  <div class="l-wrap">
-    <button type="button" class="close" data-close-search aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
-    <form class="search-box" action="/search.html" method="get" role="search">
-      <input type="search" name="q" class="search-input" autocomplete="off" placeholder="Search collection, news and exhibitions" data-i18n-ph="search.ph" aria-label="Search">
-      <button type="submit" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
-    </form>
-    <div class="search-hot"><span data-i18n="search.hot">Popular:</span>
-      <a href="/search.html?q=Qing">Qing</a><a href="/search.html?q=%E7%8E%89">玉</a><a href="/search.html?q=enamel">Enamel</a><a href="/search.html?q=Wenhua">Wenhua dian</a><a href="/search.html?q=%E4%B9%BE%E9%9A%86">乾隆</a>
-    </div>
-  </div>
-</div>
-<div class="mask" id="mask"></div>

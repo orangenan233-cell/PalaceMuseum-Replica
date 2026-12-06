@@ -30,7 +30,7 @@ Open the same page in both windows and scroll them together.
 | 7 | `/exhibition/list.html` | `/exhibition/list.html` | featured exhibition, current / previous tabs |
 | 8 | an exhibition detail | `/exhibition/details/<id>.html` | text, images, related exhibitions |
 | 9 | `/news.html` | `/news.html` | list and pagination |
-| 10 | a news detail | `/news/detail/<id>.html` | article, gallery side column, previous / next |
+| 10 | a news detail | `/news/detail/<id>.html` | article, gallery side column |
 | 11 | `/about_us.html` | `/about_us.html` | administration switcher (no real portraits copied) |
 | 12 | `/sitemap.html`, privacy | `/sitemap.html`, `/detail/326.html` | |
 

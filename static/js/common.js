@@ -114,12 +114,52 @@
     });
     document.addEventListener('click', function () { langBox.classList.remove('open'); });
 
-    var mask = $('#mask'), ps = $('#popSearch'), pm = $('#popMenu');
-    function openSearch() { ps.classList.add('show'); mask.classList.add('show'); ps.setAttribute('aria-hidden', 'false'); setTimeout(function () { $('.search-input', ps).focus(); }, 200); }
-    function closeSearch() { ps.classList.remove('show'); mask.classList.remove('show'); ps.setAttribute('aria-hidden', 'true'); }
-    $('#searchTap').addEventListener('click', openSearch);
-    $('[data-close-search]').addEventListener('click', closeSearch);
-    mask.addEventListener('click', closeSearch);
+    /* FIX: replace the demo-only full-screen search overlay with the original inline header search. */
+    var pm = $('#popMenu');
+    var searchForm = $('#hdrSearch');
+    var searchInput = searchForm ? searchForm.querySelector('input[name="keywords"]') : null;
+    var searchTap = $('#searchTap');
+    function setSearchOpen(open) {
+      header.classList.toggle('search-open', open);
+      if (searchTap) searchTap.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && searchInput) setTimeout(function () { searchInput.focus(); }, 80);
+    }
+    searchTap.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setSearchOpen(!header.classList.contains('search-open'));
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('#kwAlert')) return;   // FIX v3: keep the search field open behind the dialog
+      if (header.classList.contains('search-open') && !searchForm.contains(e.target) && !searchTap.contains(e.target)) {
+        setSearchOpen(false);
+      }
+    });
+    /* FIX v3: an empty keyword shows the original "Please enter keywords" dialog instead of
+       submitting the form to /searchs/keywords.html?keywords= (an empty result page). */
+    var kwAlert = $('#kwAlert');
+    function openKwAlert() {
+      if (!kwAlert) return;
+      kwAlert.classList.add('show');
+      kwAlert.setAttribute('aria-hidden', 'false');
+      var ok = kwAlert.querySelector('.kw-alert-ok');
+      if (ok) setTimeout(function () { ok.focus(); }, 30);
+    }
+    function closeKwAlert() {
+      if (!kwAlert || !kwAlert.classList.contains('show')) return;
+      kwAlert.classList.remove('show');
+      kwAlert.setAttribute('aria-hidden', 'true');
+      if (searchInput) searchInput.focus();
+    }
+    if (searchForm) {
+      searchForm.addEventListener('submit', function (e) {
+        if (!searchInput || !searchInput.value.trim()) { e.preventDefault(); openKwAlert(); }
+      });
+    }
+    if (kwAlert) {
+      $$('[data-close-kw]', kwAlert).forEach(function (b) { b.addEventListener('click', closeKwAlert); });
+      kwAlert.addEventListener('click', function (e) { if (e.target === kwAlert) closeKwAlert(); });
+    }
+
     function toggleMenu(show) { pm.classList.toggle('show', show); pm.setAttribute('aria-hidden', show ? 'false' : 'true'); document.body.style.overflow = show ? 'hidden' : ''; }
     $('#menuBtn').addEventListener('click', function () { toggleMenu(true); });
     $('#menuBtn').addEventListener('keydown', function (e) { if (e.key === 'Enter') toggleMenu(true); });
@@ -127,12 +167,9 @@
     $$('#popMenu a').forEach(function (a) { a.addEventListener('click', function () { toggleMenu(false); }); });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
-      closeSearch(); toggleMenu(false); closePop(); closeViewer();
+      setSearchOpen(false); closeKwAlert(); toggleMenu(false); closePop(); closeViewer();
     });
-    /* keyboard shortcut "/" opens search */
-    document.addEventListener('keydown', function (e) {
-      if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
-    });
+    /* FIX: the original site has no "/" search shortcut, so that handler was removed. */
   }
 
   /* ------------------------------------------------------------ accessibility toolbar */
@@ -322,7 +359,8 @@
       track.style.transform = 'translate3d(' + offset(i) + 'px,0,0)';
       if (instant) { track.offsetHeight; track.style.transition = ''; }
       slides.forEach(function (s, j) { s.classList.toggle('cur', j === i); s.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
-      if (opts.dots) $$('button', opts.dots).forEach(function (d, j) { d.classList.toggle('on', j === i); });
+      /* FIX v2: $$ -> all dot buttons; $ returns only the first element. */
+      if (opts.dots) $$('button', opts.dots).forEach(function (d, j) { d.classList.toggle('on', j === i); d.classList.toggle('slick-active', j === i); });
       if (opts.prev && opts.loop === false) opts.prev.disabled = i === 0;
       if (opts.next && opts.loop === false) opts.next.disabled = i >= (opts.maxIndex ? opts.maxIndex() : n - 1);
       opts.onChange && opts.onChange(i);

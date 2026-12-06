@@ -21,8 +21,8 @@
       (it.number ? '<div class="dl"><div class="dt">' + P.t('cd.number', 'Object Number:') + '</div><div class="dd">' + esc(it.number) + '</div></div>' : '') + extra +
       '<div class="desc" id="desc">' + (desc || '<p>' + P.t('cd.noDesc', 'No description is available for this object yet.') + '</p>') + '</div>' +
       '<button type="button" class="btn-pill s1 hide" id="showAll">' + P.t('cd.showAll', 'Show All Details') + '</button>' +
-      '<div class="meta-line"><span>' + P.t('cd.source', 'Source: The Palace Museum website') + (it.source_url ? ' · <a href="' + esc(it.source_url) + '" target="_blank" rel="noopener">' + esc(it.source_url.replace(/^https?:\/\//, '')) + '</a>' : '') + '</span>' +
-      '<button type="button" class="btn-line" id="sugBtn">' + P.t('cd.feedback', 'Suggest Feedback') + '</button></div>';
+      /* FIX v2: the "Source: The Palace Museum website · <url>" line was removed; only the feedback button stays. */
+      '<div class="meta-line"><button type="button" class="btn-line" id="sugBtn">' + P.t('cd.feedback', 'Suggest Feedback') + '</button></div>';
     var d = $('#desc'), btn = $('#showAll');
     if (d.scrollHeight > d.clientHeight + 8) {
       d.classList.add('clip'); btn.classList.remove('hide');

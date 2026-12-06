@@ -12,7 +12,9 @@
 
   <section class="architecture2" id="architecture2">
     <div class="l-wrap">
-      <div class="sec-tit"><div class="tit36 fft" data-i18n="e.highlights">Highlights</div><a class="t_more" href="https://pano.dpm.org.cn/#/?lang=en-US" target="_blank" rel="noopener" data-i18n="common.more">More</a></div>
+      <div class="sec-tit"><div class="tit36 fft" data-i18n="e.highlights">Highlights</div>
+      <!-- FIX v2: More points at the original site's "build_maps" page. -->
+      <a class="t_more" href="https://intl.dpm.org.cn/explore/build_maps.html" data-i18n="common.more">More</a></div>
       <div class="p" data-i18n="e.highlightsP">The Forbidden City, the center of imperial governance and family life, consists of various structures that were designed for specific functions. Each structure was built in accordance with the traditional Chinese architectural hierarchy and designed to reflect imperial power and authority.</div>
       <div class="coverflow" id="coverflow">
         <a class="cf-item" href="https://pano.dpm.org.cn/#/panorama?regionId=47&amp;secondAreaId=9&amp;vpId=2805&amp;sphPicId=2054726937329111058" target="_blank" rel="noopener"><img src="/Uploads/Picture/2023/05/04/s64530e61c4a63.jpg" alt=""><div class="h">Gate of Supreme Harmony (<i>Taihe men</i>)</div></a>
@@ -34,7 +36,10 @@
   </section>
 
   <section class="architecture4" id="architecture4">
-    <div class="h fft" data-i18n="e.culture">Culture</div>
+    <div class="culture-head">
+      <div class="h fft" data-i18n="e.culture">Culture</div>
+      <a class="t_more" href="/explore/culture" data-i18n="common.more">More</a>
+    </div>
     <div class="peek" id="culture">
       <div class="track" id="cultureTrack"></div>
       <button type="button" class="arrow-btn prev" aria-label="Previous"><svg class="icon"><use href="#i-left"/></svg></button>
@@ -45,11 +50,14 @@
   <section class="architecture5" id="architecture5">
     <div class="slider" id="topicSlider">
       <div class="track">
-        <a class="slide" href="/news.html"><img src="/Uploads/Picture/2024/02/19/s65d2b3635eb49.jpg" alt="Chinese New Year at the Palace Museum"></a>
-        <a class="slide" href="/news.html"><img src="/Uploads/Picture/2024/01/25/s65b1e30a708e9.jpg" alt="The Zero Waste Palace Museum"></a>
+        <!-- FIX: use the original topic destinations instead of two generic News links. -->
+        <a class="slide" href="https://intl.dpm.org.cn/topic/2024chinesenewyear.html?l=en" target="_blank" rel="noopener"><img src="/Uploads/Picture/2024/02/19/s65d2b3635eb49.jpg" alt="Chinese New Year at the Palace Museum"></a>
+                <a class="slide" href="https://intl.dpm.org.cn/subject_zero/index.html?l=en" target="_blank" rel="noopener"><img src="/Uploads/Picture/2024/01/25/s65b1e30a708e9.jpg" alt="The Zero Waste Palace Museum"></a>
       </div>
       <button type="button" class="arrow-btn prev" aria-label="Previous"><svg class="icon"><use href="#i-left"/></svg></button>
       <button type="button" class="arrow-btn next" aria-label="Next"><svg class="icon"><use href="#i-right"/></svg></button>
+      <!-- FIX: restore the original slick-dot indicators. -->
+      <div class="dots slick-dots" id="topicDots"></div>
     </div>
   </section>
 </main>

@@ -270,7 +270,15 @@ def build(db_path=None):
           ("Twin Vase with Floral Designs in Enamel", "/Uploads/Picture/2025/01/22/s6790a7690ac0a_826_875_196_0.jpeg"),
           ("Jade Sculpture of Paulownia Trees Shading Young Ladies", "/Uploads/Picture/2022/12/06/s638eb12a9eeb4_281_299_0_46.png"),
           ("<i>Zitan</i> Wood Screen with Boxwood Dragon-among-clouds Inlay", "/Uploads/Picture/2024/02/04/s65bf06daa9b5b.jpg")]
-    hl_item = {3: 64014}
+    # FIX: map every highlight card to its real object ID so the detail links work.
+    # The five records were added to data/raw/collections.json.
+    hl_item = {
+        0: 29836,  # Gold Ruyi Scepter
+        1: 51515,  # He Shan's Green Jade Seal
+        2: 1335,   # Twin Vase with Floral Designs
+        3: 64014,  # Jade Sculpture of Paulownia Trees
+        4: 97897,  # Zitan Wood Screen
+    }
     for i, (t, img) in enumerate(hl):
         iid = hl_item.get(i)
         conn.execute("INSERT INTO highlights VALUES (?,?,?,?)", (i, t, img, iid if iid in ids else None))
@@ -385,3 +393,4 @@ def localise_images(text):
 
 if __name__ == "__main__":
     build(sys.argv[1] if len(sys.argv) > 1 else None)
+
