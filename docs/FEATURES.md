@@ -54,7 +54,7 @@ Legend: **[S]** server-side logic (Java) · **[C]** client-side logic (JavaScrip
 | 31 | "Show All Details" expand/collapse for long descriptions | Object with a long description | C |
 | 32 | Previous / next object navigation | Arrows on the image area | S + C |
 | 33 | Relevant Recommendations (related objects from the source site, topped up from the same category) | Bottom of the page | S |
-| 34 | "Suggest Feedback" form (page part, feedback type, text, name, email, captcha) saved by the server (data/runtime/feedback.json) | Submit a suggestion, then view it in /admin.html | S + C |
+| 34 | "Suggest Feedback" form (page part, feedback type, text, name, email, captcha) persisted in `data/runtime/palace-museum.sqlite3` | Submit a suggestion, then view it in /admin.html | S + C |
 
 ## E. Visit
 
@@ -91,7 +91,7 @@ Legend: **[S]** server-side logic (Java) · **[C]** client-side logic (JavaScrip
 |---|---|---|---|
 | 49 | 7-day availability calendar: closed Mondays (except holidays), special closed days, remaining quota of 40,000/day | Tickets | S + C |
 | 50 | Up to 5 visitors per order; adult / concession / child prices by season; live order summary | Add visitors | C |
-| 51 | Server rules: no same-day tickets, booking window, closed days, quota check inside a transaction, no duplicate passport per day, captcha | Try booking today / same passport twice | S |
+| 51 | Server rules: no same-day tickets, booking window, closed days, captcha and no duplicate passport per day; an immediate SQLite transaction checks quota and inserts the booking atomically to prevent overselling | Try booking today / same passport twice | S |
 | 52 | Booking code, masked passport numbers, look-up by code + email, cancellation (not on/after the visit day) | Find / cancel | S + C |
 | 53 | Admin page (token) listing feedback, bookings and tickets sold per day | /admin.html, token `iems5731` | S |
 
@@ -99,7 +99,7 @@ Legend: **[S]** server-side logic (Java) · **[C]** client-side logic (JavaScrip
 
 | # | Item |
 |---|---|
-| 54 | Cross-platform (Windows / macOS / Linux), zero-dependency Java 17 backend (JDK HttpServer, layered controller/service/repository), thread pool, gzip, ETag/304 caching, path-traversal protection, JSON-only POSTs |
-| 55 | Persistence: feedback and bookings saved with atomic JSON writes (temp file + rename); content loaded once from site-data.json |
+| 54 | Cross-platform (Windows / macOS / Linux) Java 17 backend using JDK HttpServer and bundled SQLite JDBC/SLF4J dependencies; layered controller/service/repository architecture, thread pool, gzip, ETag/304 caching, path-traversal protection and JSON-only POSTs |
+| 55 | SQLite persistence: first start automatically creates the schema and imports 292 collection records from `site-data.json`; feedback, bookings, visitors and quota usage persist in `data/runtime/palace-museum.sqlite3`. Existing `bookings.json` and `feedback.json` files are migrated once using an idempotent marker, while repeated starts use primary keys and `INSERT OR IGNORE` to avoid duplicates or overwriting user data |
 | 56 | Data pipeline: polite scraper (`tools/fetch_site.py`) → normaliser + colour extraction (`tools/build_db.py`) → `data/site-data.json` |
-| 57 | 16 automated API tests (`test/…/ApiTest.java`, run with `build.bat test` / `sh build.sh test`), including validation, captcha reuse, quota and traversal tests |
+| 57 | 16 automated API tests plus SQLite integration tests (`ApiTest.java` and `DatabaseTest.java`, run with `build.bat test` / `sh build.sh test`), covering validation, captcha reuse, initialization, idempotency, legacy migration, persistence, collection-ID integrity, quota transactions and traversal protection |

@@ -35,7 +35,7 @@ PalaceMuseum-Replica/
 ├── START-Windows.bat · START-Mac.command · start.sh     start the site
 ├── dpm-replica.jar          generated server build (created locally; ignored by Git)
 ├── build.bat · build.sh     rebuild the jar; add "test" to run 16 API tests and SQLite tests
-├── src/com/iems5731/palace/ Java source (about 1,800 lines, no third-party libraries)
+├── src/com/iems5731/palace/ Java source (JDK HttpServer plus bundled SQLite JDBC and SLF4J)
 │   ├── App.java             entry point: wiring, HTTP server, error handling, port fallback
 │   ├── controller/          URL → service: PageController, CollectionController, ArticleController, FormController
 │   ├── service/             business rules: collection search, articles, tickets, feedback, captcha, paging
@@ -122,7 +122,7 @@ The schema, indexes and compact ERD are documented in [`docs/DATABASE.md`](docs/
 ## 7. Credits
 
 - Content and images: The Palace Museum, <https://intl.dpm.org.cn>, used for classroom demonstration; each object page links to its source. Portraits of real people were not copied.
-- Fonts: Poppins and Crimson Text, SIL Open Font License 1.1. No third-party JavaScript, CSS or Java libraries.
+- Fonts: Poppins and Crimson Text, SIL Open Font License 1.1. The front end uses no third-party JavaScript or CSS frameworks. Java runtime dependencies are the bundled Xerial SQLite JDBC driver and SLF4J API/NOP provider listed in `lib/README.md`.
 
 ---
 
