@@ -16,11 +16,14 @@
           '<div class="t fft"><a href="' + url + '">' + esc(e.title) + '</a></div><div class="s">' + P.fmtVenue(e.venue_html || e.venue) + '</div></div>';
       }).join('');
       P.lazy($('#exTrack'));
-      var car = $('#exCar');
-      new P.Slider(car, {
-        track: $('#exTrack'), prev: $('.prev', car), next: $('.next', car), loop: false,
-        step: function (k, s) { return -k * (s[0].offsetWidth + 20); }
-      });
+      var car = $('#exCar'), n = d.items.length;
+      car.classList.toggle('single', n <= 1);
+      if (n > 1) {
+        new P.Slider(car, {
+          track: $('#exTrack'), prev: $('.prev', car), next: $('.next', car), loop: false,
+          step: function (k, s) { return -k * (s[0].offsetWidth + 20); }
+        });
+      }
     });
     P.api('/api/site').then(function (s) {
       $('#halls').innerHTML = s.halls.map(function (h) {

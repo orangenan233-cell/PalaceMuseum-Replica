@@ -338,3 +338,8 @@
   .icom-sections a:nth-child(2) { border-right: 0; }
   .icom-sections a:nth-child(-n+2) { border-bottom: 1px solid #ddd; }
 }
+
+/* What's On: only one current exhibition -> no arrows, full-width card */
+.ex-car.single .arrow-btn{display:none}
+.ex-car.single .item{flex-basis:100%}
+.ex-car.single .item .img{height:auto;aspect-ratio:16/9}
