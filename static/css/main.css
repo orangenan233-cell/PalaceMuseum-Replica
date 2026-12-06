@@ -254,10 +254,10 @@ img.lazy.loaded{opacity:1}
 .x-footer .demo-note{margin-top:10px;font-size:13px;opacity:.75}
 
 /* floating tools */
-.topping-mod{position:fixed;right:20px;bottom:110px;z-index:40;width:52px;height:52px;border-radius:50%;background:#fff url(/Public/static/themes/image/png2.png) center/24px no-repeat;
+.topping-mod{position:fixed;right:15px;bottom:10px;z-index:40;width:52px;height:52px;border-radius:50%;background:#fff url(/Public/static/themes/image/png2.png) center/14px no-repeat;
   box-shadow:0 2px 10px rgba(0,0,0,.15);opacity:0;visibility:hidden;transition:.3s;cursor:pointer}
 .topping-mod.show{opacity:1;visibility:visible}
-.topp-feed{position:fixed;right:20px;bottom:44px;z-index:40;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);
+.topp-feed{position:fixed;right:15px;bottom:80px;z-index:40;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);
   display:flex;align-items:center;justify-content:center;color:#555;cursor:pointer}
 .topp-feed svg{width:24px;height:24px;stroke-width:1.6}
 .topp-feed:hover,.topping-mod:hover{box-shadow:0 2px 14px rgba(157,14,0,.35)}
@@ -358,9 +358,9 @@ a.paging-item:hover{color:var(--red)}
 .hl-item{position:relative;flex:1 1 0;overflow:hidden;cursor:pointer;transition:flex .6s cubic-bezier(.4,.1,.2,1);background:#ddd}
 .hl-item.on{flex:0 0 414px}
 .hl-item img{position:absolute;left:50%;top:0;height:100%;width:414px;max-width:none;object-fit:cover;transform:translateX(-50%)}
-.hl-item .p{position:absolute;left:29px;right:29px;bottom:21px;color:#fff;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .4s;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.hl-item .p{position:absolute;left:29px;right:29px;bottom:21px;color:#fff;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .4s;text-shadow:0 1px 4px rgba(0,0,0,.6);z-index:2}
 .hl-item.on .p{opacity:1}
-.hl-item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.45));opacity:0;transition:.4s}
+.hl-item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.45));opacity:0;transition:.4s;z-index:1;pointer-events:none}
 .hl-item.on::after{opacity:1}
 .collection_class3{padding:30px 0 40px}
 .collection_class3 .l-wrap{display:flex;align-items:flex-start;gap:18px}
