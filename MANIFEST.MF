@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Main-Class: com.iems5731.palace.App
+Class-Path: lib/sqlite-jdbc-3.45.3.0.jar lib/slf4j-api-2.0.13.jar lib/slf4j-nop-2.0.13.jar
+

@@ -2,6 +2,7 @@ package com.iems5731.palace.service;
 
 import com.iems5731.palace.http.HttpError;
 import com.iems5731.palace.repo.ContentRepository;
+import com.iems5731.palace.repo.SqliteDatabase;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -22,13 +23,14 @@ import static com.iems5731.palace.repo.ContentRepository.num;
  */
 public class CollectionService {
     private final ContentRepository repo;
+    private final SqliteDatabase database;
 
-    public CollectionService(ContentRepository repo) { this.repo = repo; }
+    public CollectionService(ContentRepository repo, SqliteDatabase database) { this.repo = repo; this.database = database; }
 
     /** Filter options with the number of objects in each. */
     public Map<String, Object> filters() {
         Map<String, Integer> byCat = new LinkedHashMap<>(), byPeriod = new LinkedHashMap<>(), byColor = new LinkedHashMap<>();
-        for (Map<String, Object> it : repo.items()) {
+        for (Map<String, Object> it : database.collectionItems()) {
             byCat.merge((String) it.get("category"), 1, Integer::sum);
             if (it.get("period") != null) byPeriod.merge((String) it.get("period"), 1, Integer::sum);
             for (String c : colors(it)) byColor.merge(c, 1, Integer::sum);
@@ -50,7 +52,7 @@ public class CollectionService {
         for (String hex : repo.colors()) {
             cols.add(Map.of("hex", hex, "sort", k++, "count", byColor.getOrDefault(hex, 0)));
         }
-        return Map.of("categories", cats, "periods", pers, "colors", cols, "total", repo.items().size());
+        return Map.of("categories", cats, "periods", pers, "colors", cols, "total", database.collectionCount());
     }
 
     @SuppressWarnings("unchecked")
@@ -70,14 +72,7 @@ public class CollectionService {
         if (q.length() > 60) q = q.substring(0, 60);
         String[] terms = q.isEmpty() ? new String[0] : q.toLowerCase(Locale.ROOT).split("\\s+");
 
-        List<Map<String, Object>> hits = new ArrayList<>();
-        for (Map<String, Object> it : repo.items()) {
-            if (!cats.isEmpty() && !cats.contains(it.get("category"))) continue;
-            if (!pers.isEmpty() && !pers.contains(it.get("period"))) continue;
-            if (!cols.isEmpty() && colors(it).stream().noneMatch(cols::contains)) continue;
-            if (terms.length > 0 && !matchesAll(it, terms)) continue;
-            hits.add(it);
-        }
+        List<Map<String, Object>> hits = database.searchCollections(cats, pers, cols, terms);
         if (!q.isEmpty()) {   // titles containing the whole query first, then catalogue order
             String whole = q.toLowerCase(Locale.ROOT);
             hits.sort(Comparator.comparingInt((Map<String, Object> it) ->
@@ -90,16 +85,6 @@ public class CollectionService {
         res.put("items", out);
         res.put("query", Map.of("category", query.categories(), "period", query.periods(), "color", query.colors(), "q", q));
         return res;
-    }
-
-    private boolean matchesAll(Map<String, Object> it, String[] terms) {
-        Map<String, Object> c = repo.category(str(it.get("category")));
-        Map<String, Object> p = repo.period((String) it.get("period"));
-        String hay = String.join("\n", str(it.get("title")), str(it.get("number")), str(it.get("description_text")),
-                c == null ? "" : str(c.get("name_en")) + " " + str(c.get("name_zh")),
-                p == null ? "" : str(p.get("name_en")) + " " + str(p.get("name_zh"))).toLowerCase(Locale.ROOT);
-        for (String t : terms) if (!hay.contains(t)) return false;
-        return true;
     }
 
     /** Fields shown in list views. */
@@ -123,7 +108,7 @@ public class CollectionService {
 
     @SuppressWarnings("unchecked")
     public Map<String, Object> detail(long id) {
-        Map<String, Object> it = repo.item(id);
+        Map<String, Object> it = database.collectionItem(id);
         if (it == null) throw new HttpError(404, "Collection item not found");
         Map<String, Object> m = new LinkedHashMap<>(it);
         m.putAll(summary(it));
@@ -132,11 +117,11 @@ public class CollectionService {
         List<Map<String, Object>> rec = new ArrayList<>();
         Set<Long> seen = new HashSet<>(List.of(id));
         for (Object rid : (List<Object>) it.getOrDefault("related", List.of())) {
-            Map<String, Object> r = rid instanceof Number ? repo.item(num(rid)) : null;
+            Map<String, Object> r = rid instanceof Number ? database.collectionItem(num(rid)) : null;
             if (r != null && seen.add(num(r.get("id")))) rec.add(brief(r));
         }
         if (rec.size() < 5) {   // top up with the nearest objects of the same category
-            repo.items().stream()
+            database.collectionItems().stream()
                     .filter(x -> x.get("category").equals(it.get("category")) && !seen.contains(num(x.get("id"))))
                     .sorted(Comparator.comparingLong(x -> Math.abs(num(x.get("sort")) - sort)))
                     .limit(5 - rec.size())
@@ -155,7 +140,7 @@ public class CollectionService {
     }
 
     private Map<String, Object> neighbour(long sort) {
-        for (Map<String, Object> x : repo.items()) {
+        for (Map<String, Object> x : database.collectionItems()) {
             if (num(x.get("sort")) == sort) {
                 return Map.of("id", x.get("id"), "url_prefix", str(x.get("url_prefix")), "title", str(x.get("title")));
             }

@@ -9,7 +9,7 @@ import com.iems5731.palace.http.Request;
 import com.iems5731.palace.http.Response;
 import com.iems5731.palace.http.Router;
 import com.iems5731.palace.repo.ContentRepository;
-import com.iems5731.palace.repo.JsonFileStore;
+import com.iems5731.palace.repo.SqliteDatabase;
 import com.iems5731.palace.service.ArticleService;
 import com.iems5731.palace.service.CaptchaService;
 import com.iems5731.palace.service.CollectionService;
@@ -36,10 +36,10 @@ import java.util.concurrent.Executors;
  * <ul>
  *   <li>controller — maps URLs to service calls (PageController, CollectionController, ...)</li>
  *   <li>service — business rules (filters and search, ticket quota, captcha, validation)</li>
- *   <li>repo — data access (read-only content from data/site-data.json, feedback and bookings in data/runtime/)</li>
+ *   <li>repo — data access (seed/static JSON plus SQLite collections, feedback and bookings)</li>
  *   <li>http / web — the HTTP plumbing on top of the JDK's built-in com.sun.net.httpserver</li>
  * </ul>
- * No third-party libraries: run with {@code java -jar dpm-replica.jar} (Java 17+).
+ * Run with {@code java -jar dpm-replica.jar} (Java 17+); SQLite is embedded through JDBC.
  */
 public class App {
     public static final String VERSION = "1.0";
@@ -52,13 +52,12 @@ public class App {
 
     public App(Path root, Path runtimeDir, int port, String adminToken) throws IOException {
         ContentRepository content = new ContentRepository(root.resolve("data/site-data.json"));
-        JsonFileStore feedbackStore = new JsonFileStore(runtimeDir.resolve("feedback.json"));
-        JsonFileStore bookingStore = new JsonFileStore(runtimeDir.resolve("bookings.json"));
+        SqliteDatabase database = new SqliteDatabase(runtimeDir.resolve("palace-museum.sqlite3"), content, runtimeDir);
 
-        CollectionService collections = new CollectionService(content);
+        CollectionService collections = new CollectionService(content, database);
         ArticleService articles = new ArticleService(content);
-        FeedbackService feedback = new FeedbackService(feedbackStore, captcha);
-        TicketService tickets = new TicketService(content, bookingStore, captcha);
+        FeedbackService feedback = new FeedbackService(database, captcha);
+        TicketService tickets = new TicketService(content, database, captcha);
 
         TemplateEngine views = new TemplateEngine(root.resolve("templates"), root.resolve("static"));
         statics = new StaticFiles(root.resolve("static"));
